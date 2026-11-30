@@ -1,0 +1,1823 @@
+Mon Nov 30 20:43:41 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA B300 SXM6 AC            On  |   00000000:58:00.0 Off |                    0 |
+| N/A   31C    P0            189W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA B300 SXM6 AC            On  |   00000000:67:00.0 Off |                    0 |
+| N/A   34C    P0            193W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA B300 SXM6 AC            On  |   00000000:76:00.0 Off |                    0 |
+| N/A   31C    P0            191W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA B300 SXM6 AC            On  |   00000000:85:00.0 Off |                    0 |
+| N/A   37C    P0            194W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA B300 SXM6 AC            On  |   00000000:94:00.0 Off |                    0 |
+| N/A   32C    P0            197W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA B300 SXM6 AC            On  |   00000000:A3:00.0 Off |                    0 |
+| N/A   38C    P0            193W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA B300 SXM6 AC            On  |   00000000:B2:00.0 Off |                    0 |
+| N/A   31C    P0            191W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA B300 SXM6 AC            On  |   00000000:C1:00.0 Off |                    0 |
+| N/A   34C    P0            193W / 1100W |       0MiB / 275040MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+hashcat (v8.1.0) starting in backend information mode
+
+Bridge units are selected by the hash mode, so none are listed here.
+Add -m <hash mode> to list the units that mode would use.
+
+CUDA Info:
+==========
+
+CUDA.Version.: 13.2
+
+Backend Device ID #01 (Alias: #09)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:58:00.0
+
+Backend Device ID #02 (Alias: #10)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:67:00.0
+
+Backend Device ID #03 (Alias: #11)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:76:00.0
+
+Backend Device ID #04 (Alias: #12)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:85:00.0
+
+Backend Device ID #05 (Alias: #13)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:94:00.0
+
+Backend Device ID #06 (Alias: #14)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:a3:00.0
+
+Backend Device ID #07 (Alias: #15)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:b2:00.0
+
+Backend Device ID #08 (Alias: #16)
+  Name...........: NVIDIA B300 SXM6 AC
+  Processor(s)...: 148
+  Preferred.Thrd.: 32
+  Clock..........: 2032
+  Memory.Total...: 274106 MB
+  Memory.Free....: 273476 MB
+  Memory.Unified.: 0
+  Local.Memory...: 227 KB
+  Cache.Size.....: 126 MB
+  PCI.Addr.BDFe..: 0000:c1:00.0
+
+OpenCL Info:
+============
+
+OpenCL Platform ID #1
+  Vendor..: NVIDIA Corporation
+  Name....: NVIDIA CUDA
+  Version.: OpenCL 3.0 CUDA 13.2.88
+
+  Backend Device ID #09 (Alias: #01)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: 58:00.0
+
+  Backend Device ID #10 (Alias: #02)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: 67:00.0
+
+  Backend Device ID #11 (Alias: #03)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: 76:00.0
+
+  Backend Device ID #12 (Alias: #04)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: 85:00.0
+
+  Backend Device ID #13 (Alias: #05)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: 94:00.0
+
+  Backend Device ID #14 (Alias: #06)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: a3:00.0
+
+  Backend Device ID #15 (Alias: #07)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: b2:00.0
+
+  Backend Device ID #16 (Alias: #08)
+    Type...........: GPU
+    Vendor.ID......: 32
+    Vendor.........: NVIDIA Corporation
+    Name...........: NVIDIA B300 SXM6 AC
+    Version........: OpenCL 3.0 CUDA
+    Processor(s)...: 148
+    Preferred.Thrd.: 32
+    Clock..........: 2032
+    Memory.Total...: 274106 MB (limited to 68526 MB allocatable in one block)
+    Memory.Free....: 273476 MB
+    Memory.Unified.: 0
+    Local.Memory...: 48 KB
+    OpenCL.Version.: OpenCL C 1.2 
+    Driver.Version.: 595.112.07
+    PCI.Addr.BDF...: c1:00.0
+
+hashcat (v8.1.0) starting in benchmark mode
+
+Benchmarking always uses hand-optimized kernel code.
+You can use it in your cracking session by setting the -O option.
+Note: Using optimized kernel code limits the maximum supported password length.
+
+Initializing bridges. Please be patient...Initialized bridgesInitializing backend runtimes. Please be patient...Initialized backend runtimesInitializing backend devices. Please be patient...Initialized backend devicesCUDA API (CUDA 13.2)
+====================
+* Device #01: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #02: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #03: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #04: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #05: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #06: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #07: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+* Device #08: NVIDIA B300 SXM6 AC, 273476/274106 MB, 148MCU
+
+OpenCL API (OpenCL 3.0 CUDA 13.2.88)
+====================================
+- Platform #01: NVIDIA CUDA [NVIDIA Corporation]
+  * Device #09: NVIDIA B300 SXM6 AC, skipped
+  * Device #10: NVIDIA B300 SXM6 AC, skipped
+  * Device #11: NVIDIA B300 SXM6 AC, skipped
+  * Device #12: NVIDIA B300 SXM6 AC, skipped
+  * Device #13: NVIDIA B300 SXM6 AC, skipped
+  * Device #14: NVIDIA B300 SXM6 AC, skipped
+  * Device #15: NVIDIA B300 SXM6 AC, skipped
+  * Device #16: NVIDIA B300 SXM6 AC, skipped
+
+Benchmark relevant options:
+===========================
+* --backend-devices-virtmulti=1
+* --backend-devices-virthost=1
+* --optimized-kernel-enable
+
+-----------------------------------------
+* Hash-Mode 900 (MD4) [Kernel: optimized]
+-----------------------------------------
+
+Speed.#01........:   262.9 GH/s (39.56ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#02........:   263.3 GH/s (39.51ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#03........:   263.2 GH/s (39.49ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#04........:   263.3 GH/s (39.50ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#05........:   263.4 GH/s (39.49ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#06........:   263.1 GH/s (39.53ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#07........:   263.0 GH/s (39.55ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#08........:   263.1 GH/s (39.54ms) @ Accel:4992 Loops:1024 Thr:32 Vec:8
+Speed.#*.........:  2105.3 GH/s
+
+---------------------------------------
+* Hash-Mode 0 (MD5) [Kernel: optimized]
+---------------------------------------
+
+Speed.#01........:   146.4 GH/s (71.08ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#02........:   146.6 GH/s (70.98ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#03........:   146.7 GH/s (70.95ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#04........:   146.6 GH/s (70.97ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#05........:   146.7 GH/s (70.95ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#06........:   146.6 GH/s (70.98ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#07........:   146.4 GH/s (71.07ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#08........:   146.5 GH/s (71.04ms) @ Accel:2688 Loops:1024 Thr:32 Vec:8
+Speed.#*.........:  1172.4 GH/s
+
+------------------------------------------
+* Hash-Mode 100 (SHA1) [Kernel: optimized]
+------------------------------------------
+
+Speed.#01........: 50732.3 MH/s (73.34ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 50850.1 MH/s (73.17ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 50852.4 MH/s (73.16ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 50757.7 MH/s (73.30ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 50891.1 MH/s (73.11ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 50798.8 MH/s (73.24ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 50761.4 MH/s (73.29ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 50792.5 MH/s (73.25ms) @ Accel:768 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:   406.4 GH/s
+
+-----------------------------------------------
+* Hash-Mode 1400 (SHA2-256) [Kernel: optimized]
+-----------------------------------------------
+
+Speed.#01........: 14561.5 MH/s (91.86ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#02........: 14755.1 MH/s (90.65ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#03........: 14580.2 MH/s (91.74ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#04........: 14732.4 MH/s (90.79ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#05........: 14585.0 MH/s (91.71ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#06........: 14751.5 MH/s (90.67ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#07........: 14566.5 MH/s (91.82ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#08........: 14564.8 MH/s (91.83ms) @ Accel:276 Loops:1024 Thr:32 Vec:4
+Speed.#*.........:   117.1 GH/s
+
+-----------------------------------------------
+* Hash-Mode 1700 (SHA2-512) [Kernel: optimized]
+-----------------------------------------------
+
+Speed.#01........:  6531.2 MH/s (89.05ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  6545.3 MH/s (88.86ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  6539.8 MH/s (88.93ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  6537.4 MH/s (88.96ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  6545.6 MH/s (88.85ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  6533.6 MH/s (89.02ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  6528.6 MH/s (89.08ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  6530.5 MH/s (89.06ms) @ Accel:120 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 52292.0 MH/s
+
+------------------------------------------------
+* Hash-Mode 17400 (SHA3-256) [Kernel: optimized]
+------------------------------------------------
+
+Speed.#01........:  4697.8 MH/s (86.67ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#02........:  4701.6 MH/s (86.59ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#03........:  4701.9 MH/s (86.59ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#04........:  4693.1 MH/s (86.75ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#05........:  4705.6 MH/s (86.52ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#06........:  4697.3 MH/s (86.67ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#07........:  4694.5 MH/s (86.72ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#08........:  4694.5 MH/s (86.72ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+Speed.#*.........: 37586.4 MH/s
+
+------------------------------------------------
+* Hash-Mode 17600 (SHA3-512) [Kernel: optimized]
+------------------------------------------------
+
+Speed.#01........:  4215.4 MH/s (82.78ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#02........:  4221.7 MH/s (82.66ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#03........:  4226.1 MH/s (82.57ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#04........:  4218.2 MH/s (82.73ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#05........:  4229.5 MH/s (82.51ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#06........:  4221.9 MH/s (82.66ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#07........:  4219.5 MH/s (82.70ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#08........:  4219.2 MH/s (82.71ms) @ Accel:72 Loops:1024 Thr:32 Vec:2
+Speed.#*.........: 33771.4 MH/s
+
+---------------------------------------------------
+* Hash-Mode 31000 (BLAKE2s-256) [Kernel: optimized]
+---------------------------------------------------
+
+Speed.#01........: 28343.5 MH/s (90.27ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 28408.3 MH/s (90.06ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 28412.1 MH/s (90.05ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 28351.6 MH/s (90.24ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 28428.7 MH/s (90.00ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 28384.8 MH/s (90.13ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 28363.0 MH/s (90.20ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 28378.8 MH/s (90.15ms) @ Accel:264 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   227.1 GH/s
+
+-------------------------------------------------
+* Hash-Mode 600 (BLAKE2b-512) [Kernel: optimized]
+-------------------------------------------------
+
+Speed.#01........: 11020.6 MH/s (87.95ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 11041.4 MH/s (87.79ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 11045.9 MH/s (87.75ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 11021.8 MH/s (87.94ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 11053.3 MH/s (87.69ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 11035.1 MH/s (87.83ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 11026.2 MH/s (87.90ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 11031.9 MH/s (87.86ms) @ Accel:100 Loops:1024 Thr:64 Vec:1
+Speed.#*.........: 88276.3 MH/s
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 11700 (GOST R 34.11-2012 (Streebog) 256-bit, big-endian) [Kernel: optimized]
+----------------------------------------------------------------------------------------
+
+Speed.#01........:   422.2 MH/s (93.29ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#02........:   422.6 MH/s (93.20ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#03........:   422.7 MH/s (93.17ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#04........:   421.6 MH/s (93.42ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#05........:   422.9 MH/s (93.12ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#06........:   422.1 MH/s (93.31ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#07........:   421.9 MH/s (93.36ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#08........:   421.9 MH/s (93.35ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#*.........:  3377.8 MH/s
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 11800 (GOST R 34.11-2012 (Streebog) 512-bit, big-endian) [Kernel: optimized]
+----------------------------------------------------------------------------------------
+
+Speed.#01........:   422.2 MH/s (93.29ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#02........:   422.5 MH/s (93.21ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#03........:   422.7 MH/s (93.17ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#04........:   421.6 MH/s (93.42ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#05........:   422.9 MH/s (93.12ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#06........:   422.1 MH/s (93.31ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#07........:   421.9 MH/s (93.36ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#08........:   421.9 MH/s (93.35ms) @ Accel:40 Loops:104 Thr:64 Vec:1
+Speed.#*.........:  3377.7 MH/s
+
+-----------------------------------------------
+* Hash-Mode 5100 (Half MD5) [Kernel: optimized]
+-----------------------------------------------
+
+Speed.#01........: 94521.2 MH/s (78.69ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 94567.5 MH/s (78.65ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 94639.2 MH/s (78.59ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 94534.4 MH/s (78.68ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 94603.3 MH/s (70.73ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 94569.9 MH/s (70.75ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 94531.8 MH/s (70.78ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 94484.9 MH/s (70.82ms) @ Accel:768 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   756.5 GH/s
+
+-------------------------------------------------------
+* Hash-Mode 31100 (ShangMi 3 (SM3)) [Kernel: optimized]
+-------------------------------------------------------
+
+Speed.#01........: 18412.6 MH/s (92.65ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 18417.5 MH/s (92.62ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 18436.5 MH/s (92.52ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 18399.4 MH/s (92.71ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 18445.7 MH/s (92.48ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 18420.4 MH/s (92.60ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 18411.9 MH/s (92.65ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 18406.4 MH/s (92.67ms) @ Accel:352 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:   147.4 GH/s
+
+---------------------------------------------
+* Hash-Mode 11500 (CRC32) [Kernel: optimized]
+---------------------------------------------
+
+Speed.#01........: 35510.3 MH/s (52.39ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 35540.6 MH/s (52.34ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 35593.1 MH/s (52.26ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 35513.0 MH/s (52.38ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 35612.0 MH/s (52.23ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 35532.8 MH/s (52.35ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 35522.7 MH/s (52.36ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 35494.9 MH/s (52.41ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   284.3 GH/s
+
+--------------------------------------------------------------
+* Hash-Mode 18700 (Java Object hashCode()) [Kernel: optimized]
+--------------------------------------------------------------
+
+Speed.#01........:  1337.4 GH/s (7.65ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#02........:  1339.1 GH/s (7.65ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#03........:  1344.0 GH/s (7.64ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#04........:  1338.2 GH/s (7.65ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#05........:  1336.7 GH/s (7.64ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#06........:  1349.5 GH/s (7.65ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#07........:  1349.1 GH/s (7.65ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#08........:  1346.8 GH/s (7.65ms) @ Accel:26432 Loops:1024 Thr:32 Vec:8
+Speed.#*.........: 10740.8 GH/s
+
+-------------------------------------------------------------
+* Hash-Mode 34000 (Argon2) [m=65536, t=3, p=1] [Kernel: pure]
+-------------------------------------------------------------
+
+Speed.#01........:     4403 H/s (77.37ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#02........:     4404 H/s (77.35ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#03........:     4411 H/s (77.23ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#04........:     4404 H/s (77.36ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#05........:     4396 H/s (77.50ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#06........:     4406 H/s (77.32ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#07........:     4398 H/s (77.47ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#08........:     4402 H/s (77.40ms) @ Accel:1024 Loops:4 Thr:32 Vec:1
+Speed.#*.........:    35225 H/s
+
+------------------------------------------------------------
+* Hash-Mode 8900 (scrypt) [N=16384, r=8, p=1] [Kernel: pure]
+------------------------------------------------------------
+
+Speed.#01........:    52603 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#02........:    52643 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#03........:    52681 H/s (10.24ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#04........:    52687 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#05........:    52630 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#06........:    52630 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#07........:    52579 H/s (10.27ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#08........:    52570 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:   421.0 kH/s
+
+--------------------------------------------------------------------
+* Hash-Mode 36100 (yescrypt) [N=4096, r=32, p=1, t=0] [Kernel: pure]
+--------------------------------------------------------------------
+
+Speed.#01........:     5260 H/s (43.32ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#02........:     5286 H/s (43.09ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#03........:     5265 H/s (43.29ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#04........:     5272 H/s (43.22ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#05........:     5255 H/s (43.43ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#06........:     5275 H/s (43.14ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#07........:     5261 H/s (43.37ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#08........:     5256 H/s (43.33ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:    42129 H/s
+
+-------------------------------------------
+* Hash-Mode 1000 (NTLM) [Kernel: optimized]
+-------------------------------------------
+
+Speed.#01........:   291.2 GH/s (65.67ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#02........:   291.5 GH/s (65.60ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#03........:   291.6 GH/s (65.59ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#04........:   291.5 GH/s (65.60ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#05........:   291.6 GH/s (65.59ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#06........:   291.5 GH/s (65.60ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#07........:   291.3 GH/s (65.65ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#08........:   291.2 GH/s (65.67ms) @ Accel:1024 Loops:1003 Thr:128 Vec:8
+Speed.#*.........:  2331.4 GH/s
+
+------------------------------------
+* Hash-Mode 3000 (LM) [Kernel: pure]
+------------------------------------
+
+Speed.#01........:   121.1 GH/s (23.87ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#02........:   122.3 GH/s (23.62ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#03........:   121.3 GH/s (23.82ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#04........:   122.3 GH/s (23.62ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#05........:   121.3 GH/s (23.81ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#06........:   122.4 GH/s (23.60ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#07........:   121.1 GH/s (23.86ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#08........:   121.3 GH/s (23.83ms) @ Accel:1020 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   973.1 GH/s
+
+----------------------------------------------------------------------------
+* Hash-Mode 22000 (WPA-PBKDF2-PMKID+EAPOL) [Iterations: 4095] [Kernel: pure]
+----------------------------------------------------------------------------
+
+Speed.#01........:  2448.4 kH/s (92.71ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  2452.5 kH/s (92.56ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  2452.3 kH/s (92.54ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  2448.5 kH/s (92.71ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  2454.1 kH/s (92.48ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  2451.1 kH/s (92.61ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  2447.1 kH/s (92.76ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  2450.0 kH/s (92.65ms) @ Accel:192 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 19604.2 kH/s
+
+---------------------------------------------------------------------
+* Hash-Mode 13100 (Kerberos 5, etype 23, TGS-REP) [Kernel: optimized]
+---------------------------------------------------------------------
+
+Speed.#01........:  3577.6 MH/s (81.29ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  3590.6 MH/s (80.99ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  3588.0 MH/s (81.05ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  3582.8 MH/s (81.17ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  3591.5 MH/s (80.97ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  3584.4 MH/s (81.13ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  3583.2 MH/s (81.16ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  3583.1 MH/s (81.16ms) @ Accel:60 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 28681.3 MH/s
+
+------------------------------------------------------------------------------------
+* Hash-Mode 35400 (Kerberos 5, etype 23, AS-REP (NT)) [Iterations: 0] [Kernel: pure]
+------------------------------------------------------------------------------------
+
+----------------------------------------------------------------
+* Hash-Mode 5500 (NetNTLMv1 / NetNTLMv1+ESS) [Kernel: optimized]
+----------------------------------------------------------------
+
+Speed.#01........:   141.4 GH/s (67.12ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#02........:   141.6 GH/s (67.05ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#03........:   141.6 GH/s (67.04ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#04........:   141.6 GH/s (67.05ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#05........:   141.6 GH/s (67.02ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#06........:   141.5 GH/s (67.06ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#07........:   141.5 GH/s (67.08ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#08........:   141.5 GH/s (67.10ms) @ Accel:1008 Loops:1003 Thr:64 Vec:1
+Speed.#*.........:  1132.2 GH/s
+
+------------------------------------------------
+* Hash-Mode 5600 (NetNTLMv2) [Kernel: optimized]
+------------------------------------------------
+
+Speed.#01........: 11003.2 MH/s (86.20ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#02........: 11014.3 MH/s (86.12ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#03........: 11020.2 MH/s (86.07ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#04........: 10993.5 MH/s (86.28ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#05........: 11029.7 MH/s (86.00ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#06........: 11011.1 MH/s (86.14ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#07........: 11004.2 MH/s (86.19ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#08........: 11001.3 MH/s (86.22ms) @ Accel:100 Loops:1003 Thr:64 Vec:1
+Speed.#*.........: 88077.6 MH/s
+
+------------------------------------------------------------------------------------------------
+* Hash-Mode 15300 (DPAPI masterkey file v1 (context 1 and 2)) [Iterations: 23999] [Kernel: pure]
+------------------------------------------------------------------------------------------------
+
+Speed.#01........:   418.7 kH/s (94.11ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   419.6 kH/s (93.91ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   419.8 kH/s (93.89ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   418.8 kH/s (94.08ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   420.0 kH/s (93.84ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   419.3 kH/s (93.96ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   419.0 kH/s (94.03ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   419.0 kH/s (94.03ms) @ Accel:200 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  3354.2 kH/s
+
+------------------------------------------------------------------------------------------------
+* Hash-Mode 15900 (DPAPI masterkey file v2 (context 1 and 2)) [Iterations: 12899] [Kernel: pure]
+------------------------------------------------------------------------------------------------
+
+Speed.#01........:   173.1 kH/s (91.97ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#02........:   173.6 kH/s (91.72ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#03........:   173.5 kH/s (91.80ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#04........:   174.4 kH/s (91.24ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#05........:   173.5 kH/s (91.75ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#06........:   173.6 kH/s (91.71ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#07........:   172.9 kH/s (92.05ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#08........:   173.2 kH/s (91.96ms) @ Accel:64 Loops:679 Thr:32 Vec:1
+Speed.#*.........:  1387.7 kH/s
+
+------------------------------------------------------------------------------------------------------------
+* Hash-Mode 33700 (Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)) [Iterations: 9999] [Kernel: pure]
+------------------------------------------------------------------------------------------------------------
+
+Speed.#01........:   729.2 kH/s (90.69ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   731.4 kH/s (90.50ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   731.5 kH/s (90.50ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   731.9 kH/s (90.46ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   730.6 kH/s (90.61ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   730.9 kH/s (90.58ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   730.1 kH/s (90.64ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   729.6 kH/s (90.64ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  5845.2 kH/s
+
+--------------------------------------------------------------------------------
+* Hash-Mode 28100 (Windows Hello PIN/Password) [Iterations: 9999] [Kernel: pure]
+--------------------------------------------------------------------------------
+
+Speed.#01........:   729.1 kH/s (90.61ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   729.8 kH/s (90.52ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   730.1 kH/s (90.49ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   730.3 kH/s (90.42ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   730.1 kH/s (90.49ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   729.7 kH/s (90.53ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   728.3 kH/s (90.72ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   729.1 kH/s (90.61ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  5836.6 kH/s
+
+------------------------------------------------------------------------------------
+* Hash-Mode 40021 (Cisco-IOS $8$ (PBKDF2-SHA256)) [Iterations: 19999] [Kernel: pure]
+------------------------------------------------------------------------------------
+
+Speed.#01........:   369.2 kH/s (89.55ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   371.1 kH/s (89.07ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   369.7 kH/s (89.52ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   371.6 kH/s (88.97ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   369.8 kH/s (89.38ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   371.4 kH/s (89.03ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   369.2 kH/s (89.58ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   368.9 kH/s (89.56ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  2960.8 kH/s
+
+----------------------------------------------------------------------------
+* Hash-Mode 9300 (Cisco-IOS $9$ (scrypt)) [N=16384, r=1, p=1] [Kernel: pure]
+----------------------------------------------------------------------------
+
+Speed.#01........:   493.0 kH/s (5.84ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#02........:   488.2 kH/s (5.83ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#03........:   498.6 kH/s (5.83ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#04........:   495.6 kH/s (5.84ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#05........:   493.3 kH/s (5.83ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#06........:   487.2 kH/s (5.84ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#07........:   490.1 kH/s (5.85ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#08........:   479.0 kH/s (5.84ms) @ Accel:65536 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:  3925.2 kH/s
+
+----------------------------------------------------------------
+* Hash-Mode 5700 (Cisco-IOS type 4 (SHA256)) [Kernel: optimized]
+----------------------------------------------------------------
+
+Speed.#01........: 18689.4 MH/s (93.35ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 18718.1 MH/s (93.20ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 18732.2 MH/s (93.13ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 18688.7 MH/s (93.35ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 18739.2 MH/s (93.09ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 18714.2 MH/s (93.22ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 18702.8 MH/s (93.28ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 18704.3 MH/s (93.27ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   149.7 GH/s
+
+--------------------------------------------------------------------------------
+* Hash-Mode 1100 (Domain Cached Credentials (DCC), MS Cache) [Kernel: optimized]
+--------------------------------------------------------------------------------
+
+Speed.#01........: 71096.9 MH/s (85.08ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#02........: 71154.5 MH/s (85.00ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#03........: 71211.3 MH/s (84.94ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#04........: 71100.8 MH/s (85.07ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#05........: 71230.7 MH/s (84.91ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#06........: 71130.7 MH/s (85.03ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#07........: 71116.2 MH/s (85.05ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#08........: 71084.0 MH/s (85.09ms) @ Accel:640 Loops:1003 Thr:64 Vec:4
+Speed.#*.........:   569.1 GH/s
+
+----------------------------------------------------------------------------------------------------
+* Hash-Mode 2100 (Domain Cached Credentials 2 (DCC2), MS Cache 2) [Iterations: 10239] [Kernel: pure]
+----------------------------------------------------------------------------------------------------
+
+Speed.#01........:  1956.9 kH/s (92.79ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  1960.3 kH/s (92.64ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  1961.7 kH/s (92.58ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  1956.9 kH/s (92.79ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  1962.8 kH/s (92.53ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  1960.0 kH/s (92.65ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  1959.7 kH/s (92.67ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  1958.6 kH/s (92.72ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 15676.9 kH/s
+
+----------------------------------------------------------------------------------
+* Hash-Mode 40018 (macOS v10.8+ (PBKDF2-SHA512)) [Iterations: 1023] [Kernel: pure]
+----------------------------------------------------------------------------------
+
+Speed.#01........:  2177.2 kH/s (86.62ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#02........:  2183.1 kH/s (86.30ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#03........:  2181.4 kH/s (86.45ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#04........:  2201.4 kH/s (85.64ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#05........:  2182.2 kH/s (86.42ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#06........:  2181.9 kH/s (86.39ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#07........:  2178.1 kH/s (86.58ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#08........:  2177.3 kH/s (86.62ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#*.........: 17462.6 kH/s
+
+-----------------------------------------------------------------------
+* Hash-Mode 3200 (bcrypt $2*$, Blowfish (Unix)) [cost=5] [Kernel: pure]
+-----------------------------------------------------------------------
+
+Speed.#01........:   428.2 kH/s (75.35ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#02........:   428.9 kH/s (75.25ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#03........:   429.0 kH/s (75.23ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#04........:   427.9 kH/s (75.40ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#05........:   429.2 kH/s (75.20ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#06........:   428.3 kH/s (75.34ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#07........:   427.8 kH/s (75.41ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#08........:   427.9 kH/s (75.41ms) @ Accel:4 Loops:32 Thr:56 Vec:1
+Speed.#*.........:  3427.3 kH/s
+
+--------------------------------------------------------------------------------------------------
+* Hash-Mode 500 (md5crypt, MD5 (Unix), Cisco-IOS $1$ (MD5)) [Iterations: 1000] [Kernel: optimized]
+--------------------------------------------------------------------------------------------------
+
+Speed.#01........: 82721.8 kH/s (57.81ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#02........: 82752.0 kH/s (57.79ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#03........: 82785.3 kH/s (57.77ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#04........: 82728.2 kH/s (57.81ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#05........: 82851.8 kH/s (57.72ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#06........: 82732.0 kH/s (57.80ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#07........: 82696.5 kH/s (57.83ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#08........: 82696.5 kH/s (57.83ms) @ Accel:1024 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:   662.0 MH/s
+
+-----------------------------------------------------------------------
+* Hash-Mode 1500 (descrypt, DES (Unix), Traditional DES) [Kernel: pure]
+-----------------------------------------------------------------------
+
+Speed.#01........:  4639.1 MH/s (83.54ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  4725.3 MH/s (82.02ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  4634.9 MH/s (83.62ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  4728.2 MH/s (81.96ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  4634.6 MH/s (83.62ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  4729.3 MH/s (81.94ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  4621.1 MH/s (83.87ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  4636.9 MH/s (83.58ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 37349.4 MH/s
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 7400 (sha256crypt $5$, SHA256 (Unix)) [Iterations: 5000] [Kernel: optimized]
+----------------------------------------------------------------------------------------
+
+Speed.#01........:  1410.8 kH/s (92.79ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#02........:  1413.6 kH/s (92.67ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#03........:  1413.8 kH/s (92.66ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#04........:  1413.5 kH/s (92.65ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#05........:  1413.3 kH/s (92.67ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#06........:  1413.0 kH/s (92.69ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#07........:  1410.2 kH/s (92.80ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#08........:  1411.0 kH/s (92.79ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#*.........: 11299.2 kH/s
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 1800 (sha512crypt $6$, SHA512 (Unix)) [Iterations: 5000] [Kernel: optimized]
+----------------------------------------------------------------------------------------
+
+Speed.#01........:   829.0 kH/s (90.37ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#02........:   829.5 kH/s (90.43ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#03........:   830.3 kH/s (90.24ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#04........:   830.3 kH/s (90.36ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#05........:   830.4 kH/s (90.23ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#06........:   830.4 kH/s (90.41ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#07........:   830.6 kH/s (90.38ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#08........:   829.3 kH/s (90.39ms) @ Accel:128 Loops:625 Thr:32 Vec:1
+Speed.#*.........:  6639.8 kH/s
+
+-------------------------------------------------------------------------------------
+* Hash-Mode 35100 (sm3crypt $sm3$, SM3 (Unix)) [Iterations: 5000] [Kernel: optimized]
+-------------------------------------------------------------------------------------
+
+Speed.#01........:  1371.8 kH/s (87.42ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#02........:  1372.9 kH/s (87.39ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#03........:  1373.9 kH/s (87.35ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#04........:  1373.7 kH/s (87.36ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#05........:  1373.7 kH/s (87.36ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#06........:  1373.0 kH/s (87.36ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#07........:  1370.2 kH/s (87.50ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#08........:  1371.2 kH/s (87.45ms) @ Accel:128 Loops:1000 Thr:32 Vec:1
+Speed.#*.........: 10980.4 kH/s
+
+---------------------------------------------------------------------------------
+* Hash-Mode 36300 (scryptcrypt, scrypt (Unix)) [N=16384, r=8, p=1] [Kernel: pure]
+---------------------------------------------------------------------------------
+
+Speed.#01........:    52628 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#02........:    52640 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#03........:    52698 H/s (10.24ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#04........:    52679 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#05........:    52648 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#06........:    52628 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#07........:    52580 H/s (10.27ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#08........:    52583 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:   421.1 kH/s
+
+-------------------------------------------------------------------------
+* Hash-Mode 36200 (gost-yescrypt) [N=4096, r=32, p=1, t=0] [Kernel: pure]
+-------------------------------------------------------------------------
+
+Speed.#01........:     5247 H/s (43.39ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#02........:     5263 H/s (43.27ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#03........:     5243 H/s (43.46ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#04........:     5246 H/s (43.41ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#05........:     5246 H/s (43.40ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#06........:     5248 H/s (43.35ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#07........:     5228 H/s (43.65ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#08........:     5242 H/s (43.43ms) @ Accel:1024 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:    41963 H/s
+
+---------------------------------------------------------------------------------
+* Hash-Mode 40036 (Oracle T: Type (Oracle 12+)) [Iterations: 4095] [Kernel: pure]
+---------------------------------------------------------------------------------
+
+Speed.#01........:   545.5 kH/s (92.43ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#02........:   546.8 kH/s (92.15ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#03........:   546.5 kH/s (92.28ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#04........:   550.1 kH/s (91.58ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#05........:   546.3 kH/s (92.26ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#06........:   546.5 kH/s (92.27ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#07........:   544.6 kH/s (92.54ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#08........:   545.4 kH/s (92.46ms) @ Accel:64 Loops:683 Thr:32 Vec:1
+Speed.#*.........:  4371.8 kH/s
+
+-----------------------------------------------------
+* Hash-Mode 300 (MySQL4.1/MySQL5) [Kernel: optimized]
+-----------------------------------------------------
+
+Speed.#01........: 21629.3 MH/s (93.20ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 21659.5 MH/s (93.07ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 21661.1 MH/s (93.07ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 21620.9 MH/s (93.24ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 21673.3 MH/s (93.01ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 21639.3 MH/s (93.16ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 21636.0 MH/s (93.17ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 21627.5 MH/s (93.21ms) @ Accel:416 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:   173.1 GH/s
+
+-----------------------------------------------------
+* Hash-Mode 8300 (DNSSEC (NSEC3)) [Kernel: optimized]
+-----------------------------------------------------
+
+Speed.#01........: 18292.9 MH/s (95.37ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 18317.9 MH/s (95.24ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 18318.4 MH/s (95.24ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 18272.3 MH/s (95.48ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 18326.7 MH/s (95.19ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 18302.1 MH/s (95.32ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 18136.5 MH/s (87.71ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 18135.3 MH/s (87.72ms) @ Accel:360 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:   146.1 GH/s
+
+-----------------------------------------------------------------------------------------------
+* Hash-Mode 1600 (Apache $apr1$ MD5, md5apr1, MD5 (APR)) [Iterations: 1000] [Kernel: optimized]
+-----------------------------------------------------------------------------------------------
+
+Speed.#01........: 75788.9 kH/s (78.89ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#02........: 75837.7 kH/s (78.84ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#03........: 75896.3 kH/s (78.78ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#04........: 75800.7 kH/s (78.88ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#05........: 75937.7 kH/s (78.73ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#06........: 75823.4 kH/s (78.85ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#07........: 75783.2 kH/s (78.89ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#08........: 75781.3 kH/s (78.90ms) @ Accel:640 Loops:1000 Thr:64 Vec:1
+Speed.#*.........:   606.6 MH/s
+
+------------------------------------------------------------------
+* Hash-Mode 16700 (FileVault 2) [Iterations: 19999] [Kernel: pure]
+------------------------------------------------------------------
+
+Speed.#01........:   379.7 kH/s (89.48ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   382.3 kH/s (88.97ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   380.4 kH/s (89.40ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   380.1 kH/s (89.41ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   379.4 kH/s (89.63ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   381.9 kH/s (89.05ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   380.4 kH/s (89.41ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   379.4 kH/s (89.57ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  3043.6 kH/s
+
+-------------------------------------------------------------------------------
+* Hash-Mode 18300 (Apple File System (APFS)) [Iterations: 19999] [Kernel: pure]
+-------------------------------------------------------------------------------
+
+Speed.#01........:   365.1 kH/s (90.66ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   365.9 kH/s (90.46ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   365.4 kH/s (90.59ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   365.8 kH/s (90.49ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   365.6 kH/s (90.54ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   365.6 kH/s (90.51ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   365.1 kH/s (90.66ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   364.8 kH/s (90.72ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  2923.4 kH/s
+
+------------------------------------------------------------------
+* Hash-Mode 22100 (BitLocker) [Iterations: 1048576] [Kernel: pure]
+------------------------------------------------------------------
+
+Speed.#01........:     8552 H/s (86.48ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#02........:     8560 H/s (86.40ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#03........:     8561 H/s (86.40ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#04........:     8545 H/s (86.55ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#05........:     8567 H/s (86.33ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#06........:     8553 H/s (86.47ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#07........:     8552 H/s (86.49ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#08........:     8547 H/s (86.53ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:    68437 H/s
+
+---------------------------------------------------------------------------
+* Hash-Mode 29511 (LUKS v1 SHA-1 + AES) [Iterations: 151350] [Kernel: pure]
+---------------------------------------------------------------------------
+
+Speed.#01........:   132.5 kH/s (91.54ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#02........:   132.7 kH/s (91.43ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#03........:   132.9 kH/s (91.34ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#04........:   132.5 kH/s (91.54ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#05........:   132.9 kH/s (91.32ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#06........:   132.7 kH/s (91.44ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#07........:   132.6 kH/s (91.47ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#08........:   132.6 kH/s (91.49ms) @ Accel:380 Loops:1023 Thr:32 Vec:1
+Speed.#*.........:  1061.5 kH/s
+
+---------------------------------------------------------------------------------------
+* Hash-Mode 34100 (LUKS v2 argon2 + SHA-256 + AES) [m=1048576, t=4, p=4] [Kernel: pure]
+---------------------------------------------------------------------------------------
+
+Speed.#01........:      200 H/s (80.40ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#02........:      200 H/s (80.36ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#03........:      201 H/s (80.25ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#04........:      200 H/s (80.39ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#05........:      200 H/s (80.53ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#06........:      200 H/s (80.33ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#07........:      200 H/s (80.49ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#08........:      200 H/s (80.43ms) @ Accel:265 Loops:1 Thr:32 Vec:1
+Speed.#*.........:     1601 H/s
+
+--------------------------------------------------------------------------------------
+* Hash-Mode 29421 (VeraCrypt SHA512 + XTS 512 bit) [Iterations: 499999] [Kernel: pure]
+--------------------------------------------------------------------------------------
+
+Speed.#01........:     3626 H/s (35.63ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#02........:     4091 H/s (31.83ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#03........:     3706 H/s (34.43ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#04........:     4130 H/s (31.60ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#05........:     3764 H/s (33.90ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#06........:     4127 H/s (31.62ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#07........:     3632 H/s (35.16ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#08........:     3634 H/s (35.28ms) @ Accel:1024 Loops:1000 Thr:128 Vec:1
+Speed.#*.........:    30710 H/s
+
+--------------------------------------------------------------------------------------------------
+* Hash-Mode 29341 (TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode) [Iterations: 999] [Kernel: pure]
+--------------------------------------------------------------------------------------------------
+
+Speed.#01........:  2930.6 kH/s (91.37ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#02........:  2934.4 kH/s (91.27ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#03........:  2934.5 kH/s (91.24ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#04........:  2930.8 kH/s (91.42ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#05........:  2937.6 kH/s (91.17ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#06........:  2931.1 kH/s (91.31ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#07........:  2929.0 kH/s (91.38ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#08........:  2929.4 kH/s (91.41ms) @ Accel:72 Loops:500 Thr:64 Vec:1
+Speed.#*.........: 23457.4 kH/s
+
+---------------------------------------------------------------
+* Hash-Mode 12200 (eCryptfs) [Iterations: 65536] [Kernel: pure]
+---------------------------------------------------------------
+
+Speed.#01........:    82573 H/s (90.69ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#02........:    82646 H/s (90.61ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#03........:    82574 H/s (90.69ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#04........:    82706 H/s (90.55ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#05........:    82600 H/s (90.66ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#06........:    82548 H/s (90.72ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#07........:    82433 H/s (90.82ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#08........:    82515 H/s (90.76ms) @ Accel:128 Loops:810 Thr:32 Vec:1
+Speed.#*.........:   660.6 kH/s
+
+---------------------------------------------------------------------
+* Hash-Mode 10400 (PDF 1.1 - 1.3 (Acrobat 2 - 4)) [Kernel: optimized]
+---------------------------------------------------------------------
+
+Speed.#01........:  4874.6 MH/s (79.54ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  4879.5 MH/s (79.46ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  4879.5 MH/s (79.46ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  4870.7 MH/s (79.61ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  4883.2 MH/s (79.40ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  4874.8 MH/s (79.54ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  4872.2 MH/s (79.58ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  4872.4 MH/s (79.58ms) @ Accel:80 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 39007.0 MH/s
+
+-------------------------------------------------------------------------------------------
+* Hash-Mode 10510 (PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40) [Iterations: 70] [Kernel: pure]
+-------------------------------------------------------------------------------------------
+
+Speed.#01........:   280.7 MH/s (15.98ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#02........:   280.6 MH/s (15.98ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#03........:   280.9 MH/s (15.97ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#04........:   280.7 MH/s (15.98ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#05........:   280.9 MH/s (15.97ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#06........:   280.7 MH/s (15.98ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#07........:   280.2 MH/s (16.00ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#08........:   280.5 MH/s (15.99ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#*.........:  2245.1 MH/s
+
+---------------------------------------------------------------------------------
+* Hash-Mode 10500 (PDF 1.4 - 1.6 (Acrobat 5 - 8)) [Iterations: 70] [Kernel: pure]
+---------------------------------------------------------------------------------
+
+Speed.#01........:   237.9 MH/s (19.02ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#02........:   240.7 MH/s (18.79ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#03........:   238.2 MH/s (19.00ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#04........:   240.7 MH/s (18.79ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#05........:   238.1 MH/s (19.00ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#06........:   240.6 MH/s (18.79ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#07........:   237.6 MH/s (19.04ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#08........:   237.7 MH/s (19.03ms) @ Accel:1000 Loops:70 Thr:32 Vec:1
+Speed.#*.........:  1911.5 MH/s
+
+-------------------------------------------------------------------
+* Hash-Mode 10600 (PDF 1.7 Level 3 (Acrobat 9)) [Kernel: optimized]
+-------------------------------------------------------------------
+
+Speed.#01........: 18689.1 MH/s (93.35ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 18715.4 MH/s (93.21ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 18731.5 MH/s (93.14ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 18691.1 MH/s (93.34ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 18736.9 MH/s (93.11ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 18715.7 MH/s (93.21ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 18700.0 MH/s (93.29ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 18693.7 MH/s (93.32ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   149.7 GH/s
+
+------------------------------------------------------------------------------------------
+* Hash-Mode 10700 (PDF 1.7 Level 8 (Acrobat 10 - 11)) [Iterations: 64] [Kernel: optimized]
+------------------------------------------------------------------------------------------
+
+Speed.#01........:   411.6 kH/s (90.55ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#02........:   411.5 kH/s (90.56ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#03........:   411.9 kH/s (90.48ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#04........:   411.4 kH/s (90.58ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#05........:   411.9 kH/s (90.48ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#06........:   411.6 kH/s (90.54ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#07........:   411.6 kH/s (90.54ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#08........:   411.3 kH/s (90.61ms) @ Accel:42 Loops:1 Thr:384 Vec:1
+Speed.#*.........:  3292.7 kH/s
+
+--------------------------------------------------------------------
+* Hash-Mode 9400 (MS Office 2007) [Iterations: 50000] [Kernel: pure]
+--------------------------------------------------------------------
+
+Speed.#01........:   817.2 kH/s (93.64ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#02........:   818.3 kH/s (93.51ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#03........:   818.4 kH/s (93.49ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#04........:   816.9 kH/s (93.67ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#05........:   819.0 kH/s (93.43ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#06........:   816.5 kH/s (93.72ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#07........:   817.5 kH/s (93.61ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#08........:   817.2 kH/s (93.64ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#*.........:  6541.0 kH/s
+
+---------------------------------------------------------------------
+* Hash-Mode 9500 (MS Office 2010) [Iterations: 100000] [Kernel: pure]
+---------------------------------------------------------------------
+
+Speed.#01........:   408.5 kH/s (93.66ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#02........:   409.2 kH/s (93.50ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#03........:   409.2 kH/s (93.49ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#04........:   408.5 kH/s (93.67ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#05........:   409.5 kH/s (93.43ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#06........:   408.9 kH/s (93.58ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#07........:   408.8 kH/s (93.60ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#08........:   408.6 kH/s (93.64ms) @ Accel:396 Loops:1021 Thr:64 Vec:1
+Speed.#*.........:  3271.1 kH/s
+
+---------------------------------------------------------------------
+* Hash-Mode 9600 (MS Office 2013) [Iterations: 100000] [Kernel: pure]
+---------------------------------------------------------------------
+
+Speed.#01........:    53842 H/s (90.80ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#02........:    53848 H/s (90.77ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#03........:    53706 H/s (91.02ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#04........:    53884 H/s (90.74ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#05........:    53715 H/s (91.01ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#06........:    53759 H/s (90.93ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#07........:    53755 H/s (90.95ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#08........:    53632 H/s (91.13ms) @ Accel:128 Loops:807 Thr:32 Vec:1
+Speed.#*.........:   430.1 kH/s
+
+-------------------------------------------------------------------------
+* Hash-Mode 9700 (MS Office <= 2003 $0/$1, MD5 + RC4) [Kernel: optimized]
+-------------------------------------------------------------------------
+
+Speed.#01........:  2902.2 MH/s (78.48ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#02........:  2907.6 MH/s (78.34ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#03........:  2909.4 MH/s (78.29ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#04........:  2912.1 MH/s (78.22ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#05........:  2904.1 MH/s (78.43ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#06........:  2904.2 MH/s (78.43ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#07........:  2908.9 MH/s (78.30ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#08........:  2902.4 MH/s (78.48ms) @ Accel:48 Loops:1003 Thr:32 Vec:1
+Speed.#*.........: 23250.8 MH/s
+
+--------------------------------------------------------------------------
+* Hash-Mode 9800 (MS Office <= 2003 $3/$4, SHA1 + RC4) [Kernel: optimized]
+--------------------------------------------------------------------------
+
+Speed.#01........:  3451.4 MH/s (82.49ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#02........:  3454.0 MH/s (82.43ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#03........:  3455.7 MH/s (82.39ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#04........:  3451.5 MH/s (82.49ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#05........:  3452.3 MH/s (82.47ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#06........:  3453.8 MH/s (82.43ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#07........:  3454.8 MH/s (82.41ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#08........:  3450.7 MH/s (82.50ms) @ Accel:60 Loops:1003 Thr:32 Vec:1
+Speed.#*.........: 27624.3 MH/s
+
+---------------------------------------------------------------------------
+* Hash-Mode 13400 (KeePass (KDBX v2/v3)) [Iterations: 24569] [Kernel: pure]
+---------------------------------------------------------------------------
+
+Speed.#01........:   275.8 kH/s (91.50ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#02........:   276.4 kH/s (91.31ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#03........:   276.5 kH/s (91.29ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#04........:   275.9 kH/s (91.48ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#05........:   276.7 kH/s (91.23ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#06........:   276.2 kH/s (91.40ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#07........:   276.0 kH/s (91.44ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#08........:   275.8 kH/s (91.52ms) @ Accel:80 Loops:819 Thr:64 Vec:1
+Speed.#*.........:  2209.4 kH/s
+
+-------------------------------------------------------------------------------
+* Hash-Mode 34300 (KeePass Argon2 (KDBX v4)) [m=65536, t=2, p=2] [Kernel: pure]
+-------------------------------------------------------------------------------
+
+Speed.#01........:    11163 H/s (91.05ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#02........:    11170 H/s (91.00ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#03........:    11184 H/s (90.93ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#04........:    11175 H/s (91.00ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#05........:    11161 H/s (91.07ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#06........:    11174 H/s (91.00ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#07........:    11155 H/s (91.12ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#08........:    11163 H/s (91.05ms) @ Accel:1024 Loops:8 Thr:32 Vec:1
+Speed.#*.........:    89345 H/s
+
+----------------------------------------------------------------------------------
+* Hash-Mode 6800 (LastPass + LastPass sniffed) [Iterations: 100099] [Kernel: pure]
+----------------------------------------------------------------------------------
+
+Speed.#01........:    75889 H/s (91.53ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#02........:    76105 H/s (91.17ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#03........:    76031 H/s (91.38ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#04........:    76270 H/s (91.11ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#05........:    75995 H/s (91.42ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#06........:    76347 H/s (91.04ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#07........:    76004 H/s (91.34ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#08........:    75854 H/s (91.54ms) @ Accel:144 Loops:1022 Thr:32 Vec:1
+Speed.#*.........:   608.5 kH/s
+
+----------------------------------------------------------------
+* Hash-Mode 23400 (Bitwarden) [Iterations: 99999] [Kernel: pure]
+----------------------------------------------------------------
+
+Speed.#01........:    76086 H/s (91.24ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#02........:    76455 H/s (90.87ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#03........:    76035 H/s (91.40ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#04........:    76396 H/s (90.93ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#05........:    76141 H/s (91.22ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#06........:    76281 H/s (91.08ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#07........:    76092 H/s (91.28ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#08........:    76049 H/s (91.34ms) @ Accel:144 Loops:1021 Thr:32 Vec:1
+Speed.#*.........:   609.5 kH/s
+
+---------------------------------------------------------------------
+* Hash-Mode 26100 (Mozilla key4.db) [Iterations: 9999] [Kernel: pure]
+---------------------------------------------------------------------
+
+Speed.#01........:   759.0 kH/s (89.50ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   764.3 kH/s (88.94ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   761.4 kH/s (89.27ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   762.4 kH/s (89.13ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   760.5 kH/s (89.41ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   760.9 kH/s (89.22ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   761.3 kH/s (89.34ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   758.6 kH/s (89.56ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  6088.3 kH/s
+
+-------------------------------------------------------------------
+* Hash-Mode 23100 (Apple Keychain) [Iterations: 999] [Kernel: pure]
+-------------------------------------------------------------------
+
+Speed.#01........:  9968.8 kH/s (94.33ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#02........:  9985.0 kH/s (94.20ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#03........:  9991.8 kH/s (94.13ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#04........:  9971.3 kH/s (94.32ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#05........:  9995.4 kH/s (94.09ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#06........:  9983.4 kH/s (94.21ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#07........:  9978.9 kH/s (94.25ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#08........:  9971.4 kH/s (94.29ms) @ Accel:200 Loops:999 Thr:32 Vec:1
+Speed.#*.........: 79846.1 kH/s
+
+-----------------------------------------------------------------
+* Hash-Mode 11600 (7-Zip) [Iterations: 16384] [Kernel: optimized]
+-----------------------------------------------------------------
+
+Speed.#01........:  2548.0 kH/s (92.22ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#02........:  2550.6 kH/s (92.11ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#03........:  2552.4 kH/s (92.08ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#04........:  2547.1 kH/s (92.27ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#05........:  2551.6 kH/s (92.02ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#06........:  2549.6 kH/s (92.12ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#07........:  2545.6 kH/s (92.25ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#08........:  2545.3 kH/s (92.27ms) @ Accel:200 Loops:4096 Thr:32 Vec:1
+Speed.#*.........: 20390.1 kH/s
+
+--------------------------------------------------------------------
+* Hash-Mode 12500 (RAR3-hp) [Iterations: 262144] [Kernel: optimized]
+--------------------------------------------------------------------
+
+Speed.#01........:   366.4 kH/s (84.24ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#02........:   366.5 kH/s (84.24ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#03........:   366.6 kH/s (84.23ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#04........:   366.4 kH/s (84.23ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#05........:   366.7 kH/s (84.23ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#06........:   366.5 kH/s (84.23ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#07........:   366.3 kH/s (84.26ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#08........:   366.4 kH/s (84.26ms) @ Accel:120 Loops:16384 Thr:32 Vec:1
+Speed.#*.........:  2931.9 kH/s
+
+--------------------------------------------------------------------------------
+* Hash-Mode 23800 (RAR3-p (Compressed)) [Iterations: 262144] [Kernel: optimized]
+--------------------------------------------------------------------------------
+
+Speed.#01........:   262.2 kH/s (12.74ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#02........:   263.6 kH/s (12.73ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#03........:   264.6 kH/s (12.72ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#04........:   261.8 kH/s (12.74ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#05........:   263.8 kH/s (12.71ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#06........:   262.8 kH/s (12.73ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#07........:   262.4 kH/s (12.72ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#08........:   262.7 kH/s (12.73ms) @ Accel:8 Loops:16384 Thr:512 Vec:1
+Speed.#*.........:  2103.9 kH/s
+
+-----------------------------------------------------------
+* Hash-Mode 13000 (RAR5) [Iterations: 32799] [Kernel: pure]
+-----------------------------------------------------------
+
+Speed.#01........:   222.6 kH/s (90.15ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#02........:   223.0 kH/s (90.00ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#03........:   222.9 kH/s (90.04ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#04........:   223.2 kH/s (89.95ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#05........:   223.3 kH/s (89.94ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#06........:   222.9 kH/s (90.08ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#07........:   222.7 kH/s (90.09ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#08........:   222.6 kH/s (90.15ms) @ Accel:140 Loops:994 Thr:32 Vec:1
+Speed.#*.........:  1783.3 kH/s
+
+----------------------------------------------------------------
+* Hash-Mode 17220 (PKZIP (Compressed Multi-File)) [Kernel: pure]
+----------------------------------------------------------------
+
+Speed.#01........: 25999.2 MH/s (71.56ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 26017.6 MH/s (71.51ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 26025.3 MH/s (71.49ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 26023.2 MH/s (71.50ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 26026.1 MH/s (71.49ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 26009.3 MH/s (71.53ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 26003.6 MH/s (71.55ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 25996.8 MH/s (71.57ms) @ Accel:384 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:   208.1 GH/s
+
+-----------------------------------------------------
+* Hash-Mode 17200 (PKZIP (Compressed)) [Kernel: pure]
+-----------------------------------------------------
+
+Speed.#01........: 13296.5 MH/s (56.39ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#02........: 13382.1 MH/s (56.06ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#03........: 13234.6 MH/s (56.57ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#04........: 13405.3 MH/s (55.91ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#05........: 13263.4 MH/s (56.37ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#06........: 13394.1 MH/s (56.04ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#07........: 13253.2 MH/s (56.51ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#08........: 13312.9 MH/s (56.34ms) @ Accel:1024 Loops:155 Thr:32 Vec:1
+Speed.#*.........:   106.5 GH/s
+
+---------------------------------------------------
+* Hash-Mode 20500 (PKZIP Master Key) [Kernel: pure]
+---------------------------------------------------
+
+Speed.#01........:   456.5 GH/s (22.76ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#02........:   457.0 GH/s (22.74ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#03........:   457.6 GH/s (22.71ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#04........:   457.3 GH/s (22.73ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#05........:   457.3 GH/s (22.72ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#06........:   457.1 GH/s (22.73ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#07........:   456.8 GH/s (22.75ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#08........:   456.6 GH/s (22.76ms) @ Accel:1024 Loops:1024 Thr:256 Vec:1
+Speed.#*.........:  3656.2 GH/s
+
+-----------------------------------------------------------
+* Hash-Mode 13600 (WinZip) [Iterations: 999] [Kernel: pure]
+-----------------------------------------------------------
+
+Speed.#01........: 19695.8 kH/s (94.94ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#02........: 19740.7 kH/s (94.84ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#03........: 19736.1 kH/s (94.87ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#04........: 19750.5 kH/s (94.78ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#05........: 19735.2 kH/s (94.88ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#06........: 19720.1 kH/s (94.94ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#07........: 19718.3 kH/s (94.92ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#08........: 19710.3 kH/s (94.95ms) @ Accel:400 Loops:999 Thr:32 Vec:1
+Speed.#*.........:   157.8 MH/s
+
+---------------------------------------------------
+* Hash-Mode 18100 (TOTP (HMAC-SHA1)) [Kernel: pure]
+---------------------------------------------------
+
+Speed.#01........:  8352.1 MH/s (92.85ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  8351.4 MH/s (92.85ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  8355.2 MH/s (92.81ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  8358.9 MH/s (92.77ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  8364.8 MH/s (92.70ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  8350.3 MH/s (92.86ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  8338.3 MH/s (93.00ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  8348.0 MH/s (92.89ms) @ Accel:160 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 66819.0 MH/s
+
+-------------------------------------------------------------------------------------------
+* Hash-Mode 17010 (GPG (AES-128/AES-256 (SHA-1($pass)))) [Iterations: 65536] [Kernel: pure]
+-------------------------------------------------------------------------------------------
+
+Speed.#01........: 31064.8 kH/s (75.69ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#02........: 31112.1 kH/s (75.59ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#03........: 31122.6 kH/s (75.57ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#04........: 31072.8 kH/s (75.67ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#05........: 31165.2 kH/s (75.48ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#06........: 31106.5 kH/s (75.61ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#07........: 31062.5 kH/s (75.72ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#08........: 31077.1 kH/s (75.67ms) @ Accel:512 Loops:65536 Thr:32 Vec:1
+Speed.#*.........:   248.8 MH/s
+
+---------------------------------------------------------------------------------------------
+* Hash-Mode 17030 (GPG (AES-128/AES-256 (SHA-256($pass)))) [Iterations: 65536] [Kernel: pure]
+---------------------------------------------------------------------------------------------
+
+Speed.#01........: 11242.8 kH/s (93.15ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#02........: 11278.9 kH/s (92.85ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#03........: 11257.3 kH/s (93.03ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#04........: 11274.7 kH/s (92.88ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#05........: 11257.5 kH/s (93.02ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#06........: 11264.5 kH/s (92.88ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#07........: 11215.2 kH/s (93.19ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#08........: 11243.2 kH/s (93.14ms) @ Accel:224 Loops:65536 Thr:32 Vec:1
+Speed.#*.........: 90034.0 kH/s
+
+------------------------------------------------------------------------
+* Hash-Mode 22921 (RSA/DSA/EC/OpenSSH Private Keys ($6$)) [Kernel: pure]
+------------------------------------------------------------------------
+
+Speed.#01........: 11001.9 MH/s (91.63ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 11055.9 MH/s (91.18ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 11014.4 MH/s (91.52ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 11057.9 MH/s (91.16ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 11010.2 MH/s (91.56ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 11054.8 MH/s (91.19ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 11006.7 MH/s (91.58ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 11000.2 MH/s (91.64ms) @ Accel:208 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 88202.0 MH/s
+
+---------------------------------------------------------------
+* Hash-Mode 400 (phpass) [Iterations: 2048] [Kernel: optimized]
+---------------------------------------------------------------
+
+Speed.#01........: 47003.3 kH/s (51.11ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#02........: 47058.2 kH/s (51.05ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#03........: 47082.2 kH/s (51.02ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#04........: 47002.9 kH/s (51.11ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#05........: 47099.3 kH/s (51.00ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#06........: 47054.1 kH/s (51.05ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#07........: 47032.1 kH/s (51.08ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#08........: 47010.1 kH/s (51.10ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:   376.3 MH/s
+
+------------------------------------------------------------------------------
+* Hash-Mode 2811 (MyBB 1.2+, IPB2+ (Invision Power Board)) [Kernel: optimized]
+------------------------------------------------------------------------------
+
+Speed.#01........: 32028.2 MH/s (94.40ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 32055.9 MH/s (94.32ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 32076.9 MH/s (94.26ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 32002.9 MH/s (94.48ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 32099.2 MH/s (94.19ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 32052.6 MH/s (94.33ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 32043.6 MH/s (94.36ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 32028.4 MH/s (94.40ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   256.4 GH/s
+
+----------------------------------------------------------------------------------
+* Hash-Mode 25500 (Stargazer Stellar Wallet XLM) [Iterations: 4095] [Kernel: pure]
+----------------------------------------------------------------------------------
+
+Speed.#01........:  1847.6 kH/s (91.97ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  1849.0 kH/s (91.59ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  1846.8 kH/s (91.86ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  1859.6 kH/s (91.30ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  1843.6 kH/s (92.16ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  1850.1 kH/s (91.69ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  1843.7 kH/s (92.07ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  1846.6 kH/s (91.91ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 14787.1 kH/s
+
+--------------------------------------------------------------------------------------------------
+* Hash-Mode 16300 (Ethereum Pre-Sale Wallet, PBKDF2-HMAC-SHA256) [Iterations: 1999] [Kernel: pure]
+--------------------------------------------------------------------------------------------------
+
+Speed.#01........:  3747.2 kH/s (89.69ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#02........:  3757.8 kH/s (89.40ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#03........:  3748.3 kH/s (89.83ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#04........:  3764.9 kH/s (89.31ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#05........:  3744.6 kH/s (89.80ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#06........:  3756.6 kH/s (89.53ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#07........:  3744.9 kH/s (89.74ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#08........:  3744.7 kH/s (89.75ms) @ Accel:144 Loops:1000 Thr:32 Vec:1
+Speed.#*.........: 30008.9 kH/s
+
+-----------------------------------------------------------------------------------------
+* Hash-Mode 15600 (Ethereum Wallet, PBKDF2-HMAC-SHA256) [Iterations: 1023] [Kernel: pure]
+-----------------------------------------------------------------------------------------
+
+Speed.#01........:  7350.2 kH/s (91.85ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#02........:  7374.6 kH/s (91.58ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#03........:  7342.5 kH/s (92.08ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#04........:  7412.1 kH/s (91.16ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#05........:  7365.8 kH/s (91.67ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#06........:  7379.6 kH/s (91.57ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#07........:  7366.6 kH/s (91.76ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#08........:  7347.2 kH/s (91.92ms) @ Accel:144 Loops:1023 Thr:32 Vec:1
+Speed.#*.........: 58938.6 kH/s
+
+-------------------------------------------------------------------------------
+* Hash-Mode 15700 (Ethereum Wallet, SCRYPT) [N=262144, r=8, p=1] [Kernel: pure]
+-------------------------------------------------------------------------------
+
+Speed.#01........:     1031 H/s (45.83ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#02........:     1032 H/s (45.75ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#03........:     1032 H/s (45.76ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#04........:     1031 H/s (45.77ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#05........:     1032 H/s (45.79ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#06........:     1032 H/s (45.79ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#07........:     1031 H/s (45.82ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#08........:     1031 H/s (45.81ms) @ Accel:8312 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:     8252 H/s
+
+-------------------------------------------------------------------
+* Hash-Mode 22500 (MultiBit Classic .key (MD5)) [Kernel: optimized]
+-------------------------------------------------------------------
+
+Speed.#01........:  8490.6 MH/s (89.05ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  8503.9 MH/s (88.91ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  8497.4 MH/s (88.98ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  8508.2 MH/s (88.86ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  8505.0 MH/s (88.89ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  8490.7 MH/s (89.04ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  8488.7 MH/s (89.07ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  8483.9 MH/s (89.12ms) @ Accel:156 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 67968.5 MH/s
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 27700 (MultiBit Classic .wallet (scrypt)) [N=16384, r=8, p=1] [Kernel: pure]
+----------------------------------------------------------------------------------------
+
+Speed.#01........:    52596 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#02........:    52632 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#03........:    52719 H/s (10.24ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#04........:    52652 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#05........:    52701 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#06........:    52614 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#07........:    52642 H/s (10.27ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#08........:    52555 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:   421.1 kH/s
+
+---------------------------------------------------------------------------
+* Hash-Mode 22700 (MultiBit HD (scrypt)) [N=16384, r=8, p=1] [Kernel: pure]
+---------------------------------------------------------------------------
+
+Speed.#01........:    52593 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#02........:    52620 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#03........:    52712 H/s (10.24ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#04........:    52657 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#05........:    52697 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#06........:    52599 H/s (10.25ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#07........:    52630 H/s (10.27ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#08........:    52551 H/s (10.26ms) @ Accel:8288 Loops:2048 Thr:32 Vec:1
+Speed.#*.........:   421.1 kH/s
+
+----------------------------------------------------------------------------
+* Hash-Mode 31900 (MetaMask Mobile Wallet) [Iterations: 4999] [Kernel: pure]
+----------------------------------------------------------------------------
+
+Speed.#01........:   445.7 kH/s (84.69ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#02........:   448.6 kH/s (84.32ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#03........:   445.9 kH/s (84.70ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#04........:   453.7 kH/s (83.36ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#05........:   446.9 kH/s (84.60ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#06........:   446.9 kH/s (84.60ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#07........:   445.5 kH/s (84.75ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#08........:   445.3 kH/s (84.84ms) @ Accel:64 Loops:625 Thr:32 Vec:1
+Speed.#*.........:  3578.5 kH/s
+
+---------------------------------------------------------------------------------------------------
+* Hash-Mode 26610 (MetaMask Wallet (short hash, plaintext check)) [Iterations: 9999] [Kernel: pure]
+---------------------------------------------------------------------------------------------------
+
+Speed.#01........:   730.1 kH/s (90.63ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#02........:   731.2 kH/s (90.56ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#03........:   731.8 kH/s (90.53ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#04........:   731.6 kH/s (90.54ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#05........:   731.6 kH/s (90.55ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#06........:   730.7 kH/s (90.58ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#07........:   730.3 kH/s (90.61ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#08........:   730.5 kH/s (90.67ms) @ Accel:140 Loops:1000 Thr:32 Vec:1
+Speed.#*.........:  5847.7 kH/s
+
+-----------------------------------------------------------------------------------
+* Hash-Mode 11300 (Bitcoin/Litecoin wallet.dat) [Iterations: 200459] [Kernel: pure]
+-----------------------------------------------------------------------------------
+
+Speed.#01........:    26994 H/s (90.92ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#02........:    27047 H/s (90.74ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#03........:    26980 H/s (90.97ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#04........:    27000 H/s (90.89ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#05........:    26993 H/s (90.92ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#06........:    27033 H/s (90.79ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#07........:    26966 H/s (91.00ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#08........:    26952 H/s (91.06ms) @ Accel:128 Loops:812 Thr:32 Vec:1
+Speed.#*.........:   216.0 kH/s
+
+-----------------------------------------------------------------------
+* Hash-Mode 16600 (Electrum Wallet (Salt-Type 1-3)) [Kernel: optimized]
+-----------------------------------------------------------------------
+
+Speed.#01........:  4766.3 MH/s (93.24ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#02........:  4774.0 MH/s (93.08ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#03........:  4771.8 MH/s (93.13ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#04........:  4777.3 MH/s (93.02ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#05........:  4772.6 MH/s (93.11ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#06........:  4773.6 MH/s (93.09ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#07........:  4765.5 MH/s (93.25ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#08........:  4764.5 MH/s (93.27ms) @ Accel:72 Loops:652 Thr:64 Vec:1
+Speed.#*.........: 38165.7 MH/s
+
+-----------------------------------------------------------------------------------
+* Hash-Mode 21700 (Electrum Wallet (Salt-Type 4)) [Iterations: 1023] [Kernel: pure]
+-----------------------------------------------------------------------------------
+
+Speed.#01........:  2180.9 kH/s (86.59ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#02........:  2188.3 kH/s (86.21ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#03........:  2183.8 kH/s (86.47ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#04........:  2206.3 kH/s (85.57ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#05........:  2185.3 kH/s (86.41ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#06........:  2184.3 kH/s (86.42ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#07........:  2179.6 kH/s (86.61ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#08........:  2180.4 kH/s (86.60ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#*.........: 17488.8 kH/s
+
+-----------------------------------------------------------------------------------
+* Hash-Mode 21800 (Electrum Wallet (Salt-Type 5)) [Iterations: 1023] [Kernel: pure]
+-----------------------------------------------------------------------------------
+
+Speed.#01........:  2180.5 kH/s (86.59ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#02........:  2187.5 kH/s (86.28ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#03........:  2183.7 kH/s (86.46ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#04........:  2209.5 kH/s (85.44ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#05........:  2184.0 kH/s (86.45ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#06........:  2184.7 kH/s (86.43ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#07........:  2180.1 kH/s (86.61ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#08........:  2179.3 kH/s (86.63ms) @ Accel:80 Loops:512 Thr:32 Vec:1
+Speed.#*.........: 17489.3 kH/s
+
+----------------------------------------------------------------
+* Hash-Mode 14000 (DES (PT = $salt, key = $pass)) [Kernel: pure]
+----------------------------------------------------------------
+
+Speed.#01........:   126.2 GH/s (39.26ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#02........:   128.2 GH/s (38.62ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#03........:   126.4 GH/s (39.17ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#04........:   128.4 GH/s (38.55ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#05........:   126.1 GH/s (39.26ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#06........:   128.4 GH/s (38.57ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#07........:   126.1 GH/s (39.27ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#08........:   126.1 GH/s (39.26ms) @ Accel:1024 Loops:1024 Thr:32 Vec:1
+Speed.#*.........:  1016.0 GH/s
+
+-----------------------------------------------------------------
+* Hash-Mode 14100 (3DES (PT = $salt, key = $pass)) [Kernel: pure]
+-----------------------------------------------------------------
+
+Speed.#01........: 18344.6 MH/s (95.10ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 18358.1 MH/s (95.03ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 18360.4 MH/s (95.02ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 18324.8 MH/s (95.20ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 18369.1 MH/s (94.97ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 18344.0 MH/s (95.10ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 18340.9 MH/s (95.12ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 18332.7 MH/s (95.16ms) @ Accel:180 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   146.8 GH/s
+
+-----------------------------------------------------------------------------------
+* Hash-Mode 26401 (AES-128-ECB NOKDF (PT = $salt, key = $pass)) [Kernel: optimized]
+-----------------------------------------------------------------------------------
+
+Speed.#01........: 17606.0 MH/s (105.70ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 17629.3 MH/s (105.56ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 17594.5 MH/s (105.77ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 17579.8 MH/s (105.86ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 17626.2 MH/s (105.58ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 17598.4 MH/s (105.75ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 17606.5 MH/s (105.70ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 17605.0 MH/s (105.71ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   140.8 GH/s
+
+-----------------------------------------------------------------------------------
+* Hash-Mode 26403 (AES-256-ECB NOKDF (PT = $salt, key = $pass)) [Kernel: optimized]
+-----------------------------------------------------------------------------------
+
+Speed.#01........: 12443.7 MH/s (93.47ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 12438.4 MH/s (93.51ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 12457.3 MH/s (93.37ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 12439.9 MH/s (93.50ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 12446.0 MH/s (93.46ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 12429.6 MH/s (93.58ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 12444.3 MH/s (93.47ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 12433.9 MH/s (93.54ms) @ Accel:120 Loops:1024 Thr:64 Vec:1
+Speed.#*.........: 99533.0 MH/s
+
+-----------------------------------------------------
+* Hash-Mode 20 (md5($salt.$pass)) [Kernel: optimized]
+-----------------------------------------------------
+
+Speed.#01........: 89900.5 MH/s (55.16ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#02........: 90004.9 MH/s (55.10ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#03........: 90035.9 MH/s (55.08ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#04........: 89883.6 MH/s (55.17ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#05........: 90107.2 MH/s (55.03ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#06........: 89976.2 MH/s (55.11ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#07........: 89955.2 MH/s (55.12ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#08........: 89829.4 MH/s (55.20ms) @ Accel:1024 Loops:1024 Thr:32 Vec:4
+Speed.#*.........:   719.7 GH/s
+
+-------------------------------------------------------
+* Hash-Mode 120 (sha1($salt.$pass)) [Kernel: optimized]
+-------------------------------------------------------
+
+Speed.#01........: 36449.8 MH/s (95.71ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#02........: 36485.1 MH/s (95.62ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#03........: 36511.4 MH/s (95.55ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#04........: 36433.3 MH/s (95.75ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#05........: 36545.5 MH/s (95.46ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#06........: 36482.8 MH/s (95.62ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#07........: 36466.9 MH/s (95.66ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#08........: 36454.9 MH/s (95.69ms) @ Accel:360 Loops:1024 Thr:64 Vec:1
+Speed.#*.........:   291.8 GH/s
+
+----------------------------------------------------------
+* Hash-Mode 1420 (sha256($salt.$pass)) [Kernel: optimized]
+----------------------------------------------------------
+
+Speed.#01........: 14466.3 MH/s (91.12ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#02........: 14078.8 MH/s (93.61ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#03........: 14482.3 MH/s (91.02ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#04........: 14056.6 MH/s (93.77ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#05........: 14473.0 MH/s (91.07ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#06........: 14044.8 MH/s (93.85ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#07........: 14471.4 MH/s (91.09ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#08........: 14467.6 MH/s (91.11ms) @ Accel:272 Loops:1024 Thr:32 Vec:4
+Speed.#*.........:   114.5 GH/s
+
+-----------------------------------------------------------
+* Hash-Mode 10820 (sha384($salt.$pass)) [Kernel: optimized]
+-----------------------------------------------------------
+
+Speed.#01........:  5578.9 MH/s (86.84ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  5593.6 MH/s (86.64ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  5599.1 MH/s (86.56ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  5599.6 MH/s (86.54ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  5592.9 MH/s (86.65ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  5581.7 MH/s (86.78ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  5582.4 MH/s (86.79ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  5580.3 MH/s (86.83ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 44708.6 MH/s
+
+----------------------------------------------------------
+* Hash-Mode 1720 (sha512($salt.$pass)) [Kernel: optimized]
+----------------------------------------------------------
+
+Speed.#01........:  5992.1 MH/s (80.87ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#02........:  6014.0 MH/s (80.59ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#03........:  6004.1 MH/s (80.70ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#04........:  6015.9 MH/s (80.55ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#05........:  6002.6 MH/s (80.71ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#06........:  6017.6 MH/s (80.51ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#07........:  6004.3 MH/s (80.67ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#08........:  5982.7 MH/s (80.95ms) @ Accel:100 Loops:1024 Thr:32 Vec:1
+Speed.#*.........: 48033.4 MH/s
+
+Started: Mon Nov 30 20:45:08 2026
+Stopped: Mon Nov 30 21:08:24 2026
