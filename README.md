@@ -22,24 +22,26 @@ gh workflow run benchmark.yml -f instance_type=g6e.12xlarge
 The [CDK app](cdk/index.ts) has two stacks:
 
 * **HashCatBaseStack** is long-lived and costs next to nothing to keep. It has:
-  * a VPC with only public subnets, in every AZ of the region, and no NAT gateway
+  * a VPC with private subnets for the instances in every AZ of the region, small public subnets for the NAT gateway, and a free S3 gateway endpoint
   * a security group without inbound rules
   * the instance role
   * the `aws-hashcat-results-<account>-<region>` bucket, whose files expire after 7 days
 
   It is created by the first run and updated by later runs when it changes.
-* **TempHashCatStack** exists only during a run. It holds the launch template and the EC2 Fleet that launches the benchmark instance.
+* **TempHashCatStack** exists only during a run. It holds:
+  * the NAT gateway, its Elastic IP and the routes to it, which are the only network resources that cost money while they exist
+  * the launch template and the EC2 Fleet that launches the benchmark instance
 
-The instance gets a public IP so it can pull the Docker image and upload its results. Its security group has no inbound rules, so nothing can connect to it over the network. For debugging, Session Manager still works, because the instance role has the SSM core policy.
+The instance has no public IP. The account's VPC Block Public Access setting (`block-ingress`) only lets internet traffic through NAT gateways, so the instance pulls the Docker image through the run's NAT gateway. It reaches S3 through the gateway endpoint, so it can upload its logs even when the internet is unreachable. Its security group has no inbound rules. For debugging, Session Manager still works, because the instance role has the SSM core policy.
 
 A run does the following:
 
 1. Checks the instance type with EC2, then deploys TempHashCatStack, and HashCatBaseStack if it changed.
-2. The instance runs the [userdata script](cdk/userdata/bootstrap.sh). It uploads the benchmark and its own log to `runs/<run id>/` in the bucket, then terminates itself, at the latest 150 minutes after it boots.
-3. The workflow waits for the instance to terminate, downloads both files as the `benchmark` artifact, and always destroys TempHashCatStack, also when the run fails or is cancelled.
+2. The instance runs the [userdata script](cdk/userdata/bootstrap.sh). It uploads the benchmark and its logs to `runs/<run id>/` in the bucket, then terminates itself, at the latest 150 minutes after it boots.
+3. The workflow waits for the instance to terminate, downloads those files as the `benchmark` artifact, and always destroys TempHashCatStack, also when the run fails or is cancelled.
 4. A separate job commits the benchmark to the branch the workflow ran on. It only does this if the benchmark is complete. A single hash mode may fail while hashcat carries on, but the run fails if hashcat aborted, which leaves its last hash mode without a `Speed` line, or if more than 5% of the hash modes have no result.
 
-The instance has no GitHub credentials. Its role may only write to `runs/` in the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the job output shows the end of the instance log and any systemd reloads on the instance. The full log and systemd's messages, timestamped in seconds since boot, are in the artifact. hashcat's error messages and exit code are in that log, not in the benchmark file.
+The instance has no GitHub credentials. Its role may only write to `runs/` in the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the job output shows the end of the instance log and any systemd daemon-reloads on the instance. The full log and systemd's messages, timestamped in seconds since boot, are in the artifact. hashcat's error messages and exit code are in that log, not in the benchmark file.
 
 One benchmark runs at a time; further runs queue. **RunBenchmark** refuses to start while a TempHashCatStack from an earlier run is left behind. **DestroyCdkStack** removes such a stack, and never touches HashCatBaseStack: it runs every 6 hours and can also be started by hand. GitHub switches off schedules in public repositories after 60 days without activity, so every **RunBenchmark** run switches the schedule back on.
 

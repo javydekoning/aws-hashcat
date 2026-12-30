@@ -135,8 +135,8 @@ jobs:
             echo "::error::The instance did not produce a complete benchmark (found: ${files[*]##*/}): hashcat stopped early, or more than 5% of the hash modes have no result."
             echo "Last lines of the instance log (full log in the 'benchmark' artifact):"
             tail -n 60 results/cloud-init-output.log 2>/dev/null || echo "(the instance uploaded no log)"
-            echo "systemd reloads on the instance (seconds since boot):"
-            grep -F 'Reload' results/systemd.log 2>/dev/null || echo "(none logged)"
+            echo "systemd daemon-reloads on the instance (seconds since boot):"
+            grep -E 'systemd\[1\]: Reloading(\.| requested| finished)' results/systemd.log 2>/dev/null || echo "(none logged)"
             exit 1
           fi
           echo "file=$file" >> "$GITHUB_OUTPUT"

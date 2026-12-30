@@ -21,9 +21,9 @@ const AMI_PARAMETER =
   '/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-amazon-linux-2023/latest/ami-id';
 
 /**
- * Long-lived resources that cost next to nothing to keep: a VPC without NAT gateway, the results
- * bucket, and the security group and role of the benchmark instances. Deployed along with the
- * first run and kept afterwards.
+ * Long-lived resources that cost next to nothing to keep: the VPC (its NAT gateway is created per
+ * run), the results bucket, and the security group and role of the benchmark instances. Deployed
+ * along with the first run and kept afterwards.
  */
 class HashcatBaseStack extends Stack {
   readonly vpc: ec2.Vpc;
@@ -34,13 +34,20 @@ class HashcatBaseStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
-    // Public subnets in every AZ of the region (Vpc defaults to 3). Instances get a public IP and
-    // reach ghcr.io, S3 and SSM through the internet gateway, so there is no NAT gateway.
-    this.vpc = new ec2.Vpc(this, 'Vpc', {
+    // Private subnets in every AZ of the region (Vpc defaults to 3) for the instances. The account's
+    // VPC Block Public Access setting (block-ingress) only lets internet traffic through NAT
+    // gateways, so instances have no public IP and reach ghcr.io through the NAT gateway that each
+    // run creates in a public subnet. Until then the private subnets have no internet route.
+    this.vpc = new ec2.Vpc(this, 'BenchmarkVpc', {
       availabilityZones: this.availabilityZones,
       natGateways: 0,
-      subnetConfiguration: [{ name: 'public', subnetType: ec2.SubnetType.PUBLIC }],
+      subnetConfiguration: [
+        { name: 'nat', subnetType: ec2.SubnetType.PUBLIC, cidrMask: 24, mapPublicIpOnLaunch: false },
+        { name: 'instances', subnetType: ec2.SubnetType.PRIVATE_ISOLATED, cidrMask: 20 },
+      ],
     });
+    // Free, and S3 is reachable without the NAT gateway, so the instance can always upload its logs.
+    this.vpc.addGatewayEndpoint('S3Endpoint', { service: ec2.GatewayVpcEndpointAwsService.S3 });
 
     // No inbound rules: nothing can reach the instance, it only makes outbound connections.
     this.securityGroup = new ec2.SecurityGroup(this, 'InstanceSg', {
@@ -78,8 +85,9 @@ interface HashcatRunStackProps extends StackProps {
 }
 
 /**
- * Per-run resources: the launch template and the EC2 Fleet that launches one benchmark instance.
- * RunBenchmark deploys this stack for every run and destroys it afterwards.
+ * Per-run resources: the NAT gateway with its routes, the launch template, and the EC2 Fleet that
+ * launches one benchmark instance. RunBenchmark deploys this stack for every run and destroys it
+ * afterwards.
  */
 class HashcatRunStack extends Stack {
   constructor(scope: Construct, id: string, props: HashcatRunStackProps) {
@@ -97,8 +105,23 @@ class HashcatRunStack extends Stack {
     //https://aws.amazon.com/ec2/instance-types/
     const instanceType = process.env.EC2_INSTANCE_TYPE ?? 'g4dn.xlarge';
 
+    // The only part of the network that costs money while it exists.
+    const natIp = new ec2.CfnEIP(this, 'NatIp', { domain: 'vpc' });
+    const nat = new ec2.CfnNatGateway(this, 'Nat', {
+      subnetId: base.vpc.publicSubnets[0].subnetId,
+      allocationId: natIp.attrAllocationId,
+    });
+    const natRoutes = base.vpc.isolatedSubnets.map((subnet, i) =>
+      new ec2.CfnRoute(this, `NatRoute${i}`, {
+        routeTableId: subnet.routeTable.routeTableId,
+        destinationCidrBlock: '0.0.0.0/0',
+        natGatewayId: nat.ref,
+      }));
+
     const userData = ec2.UserData.forLinux();
     userData.addCommands(
+      // Regional S3 endpoint, which the VPC's S3 gateway endpoint serves without the NAT gateway.
+      `export AWS_DEFAULT_REGION=${this.region}`,
       `export RESULTS_BUCKET=${base.results.bucketName}`,
       `export RESULTS_PREFIX=${resultsPrefix}`,
       bootstrap,
@@ -131,10 +154,12 @@ class HashcatRunStack extends Stack {
         },
         overrides: [{
           instanceType: instanceType,
-          subnetId: base.vpc.publicSubnets.map((subnet) => subnet.subnetId).join(','),
+          subnetId: base.vpc.isolatedSubnets.map((subnet) => subnet.subnetId).join(','),
         }]
       }],
     });
+    // The instance pulls the hashcat image as soon as it boots, so its routes must exist first.
+    natRoutes.forEach((route) => fleet.addResourceDependency(route, 'needs internet at boot'));
 
     // Read by the RunBenchmark workflow (cdk deploy --outputs-file).
     new CfnOutput(this, 'FleetId', { value: fleet.attrFleetId });
