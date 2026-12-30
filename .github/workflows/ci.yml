@@ -44,3 +44,6 @@ jobs:
 
       - name: Lint shell scripts
         run: shellcheck cdk/userdata/bootstrap.sh .github/scripts/*.sh
+
+      - name: Test the result builder
+        run: python3 -m unittest discover -s .github/scripts -v

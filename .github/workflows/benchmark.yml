@@ -102,44 +102,54 @@ jobs:
           FLEET_ID: ${{ steps.deploy.outputs.fleet-id }}
         run: bash .github/scripts/wait-for-benchmark.sh "$BENCHMARK_RUN_ID" "$FLEET_ID"
 
-      - name: Download benchmark and instance log
+      - name: Download hashcat output and instance logs
         if: always() && steps.deploy.outcome == 'success'
         env:
           BUCKET: ${{ steps.deploy.outputs.bucket }}
           PREFIX: ${{ steps.deploy.outputs.prefix }}
-        run: aws s3 cp "s3://$BUCKET/$PREFIX/" results/ --recursive
+        run: aws s3 cp "s3://$BUCKET/$PREFIX/" raw/ --recursive --no-progress
+
+      # Combines hashcat's JSON output with the instance metadata into result/<name>.json, and fails
+      # if hashcat aborted or skipped more than 5% of its default list. hashcat's JSON only contains
+      # the modes it benchmarked, so the default list comes from its source for the same version: the
+      # release tag, or the commit of a dev build (v6.2.6-591-g4734d112b). If that fails, the check
+      # becomes a warning rather than throwing away a paid run. See .github/scripts/build_result.py.
+      - name: Build result
+        id: result
+        if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
+        run: |
+          version=$(grep -E '^v[0-9]' raw/hashcat-version.txt 2>/dev/null | tail -n 1 || true)
+          ref=
+          if [[ "$version" =~ -g([0-9a-f]{7,40})$ ]]; then
+            ref=${BASH_REMATCH[1]}
+          elif [[ "$version" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+) ]]; then
+            ref=${BASH_REMATCH[1]}
+          fi
+          if [[ -n "$ref" ]]; then
+            curl -sfL --retry 3 -o hashcat-benchmark.c \
+              "https://raw.githubusercontent.com/hashcat/hashcat/$ref/src/benchmark.c" || true
+          fi
+          if python3 .github/scripts/build_result.py raw result --hashcat-benchmark-source hashcat-benchmark.c; then
+            file=$(cd result && ls -- *.json)
+            echo "file=$file" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "hashcat's error output:"
+          tail -n 20 raw/hashcat.stderr.log 2>/dev/null || echo "(none)"
+          echo "Last lines of the instance log (full logs in the 'benchmark' artifact):"
+          tail -n 40 raw/cloud-init-output.log 2>/dev/null || echo "(the instance uploaded no log)"
+          echo "systemd daemon-reloads on the instance (seconds since boot):"
+          grep -E 'systemd\[1\]: Reloading(\.| requested| finished)' raw/systemd.log 2>/dev/null || echo "(none logged)"
+          exit 1
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.deploy.outcome == 'success'
         with:
           name: benchmark
-          path: results/
+          path: |
+            raw/
+            result/
           overwrite: true
-
-      - name: Check benchmark
-        id: result
-        if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
-        run: |
-          shopt -s nullglob
-          files=(results/*.txt)
-          file=${files[0]##*/}
-          # A single hash mode may fail while hashcat carries on (e.g. a kernel that does not compile),
-          # but when hashcat aborts, the hash mode it was working on is left without a Speed line.
-          # Accept the file if the last hash mode has a result and at most 5% of the modes have none.
-          complete='/^\* Hash-Mode/ { if (open) missing++; modes++; open = 1 }
-                    /^Speed\.#/    { open = 0 }
-                    END { exit !(modes > 0 && !open && missing * 20 <= modes) }'
-          if ((${#files[@]} != 1)) ||
-              [[ ! "$file" =~ ^[a-z0-9.-]+\.v[0-9]+\.[0-9]+\.[0-9]+\.(cuda|opencl)\.txt$ ]] ||
-              ! awk "$complete" "${files[0]}"; then
-            echo "::error::The instance did not produce a complete benchmark (found: ${files[*]##*/}): hashcat stopped early, or more than 5% of the hash modes have no result."
-            echo "Last lines of the instance log (full log in the 'benchmark' artifact):"
-            tail -n 60 results/cloud-init-output.log 2>/dev/null || echo "(the instance uploaded no log)"
-            echo "systemd daemon-reloads on the instance (seconds since boot):"
-            grep -E 'systemd\[1\]: Reloading(\.| requested| finished)' results/systemd.log 2>/dev/null || echo "(none logged)"
-            exit 1
-          fi
-          echo "file=$file" >> "$GITHUB_OUTPUT"
 
       # The benchmark can take hours, so get fresh credentials for the clean-up.
       - name: Refresh AWS credentials
@@ -187,11 +197,13 @@ jobs:
           name: benchmark
           path: ${{ runner.temp }}/benchmark
 
-      - name: Commit benchmark
+      - name: Commit result
         env:
-          FILE: ${{ needs.benchmark.outputs.file }}
+          NAME: ${{ needs.benchmark.outputs.file }}
         run: |
-          cp "$RUNNER_TEMP/benchmark/$FILE" "$FILE"
+          FILE=results/$NAME
+          mkdir -p results
+          cp "$RUNNER_TEMP/benchmark/result/$NAME" "$FILE"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$FILE"

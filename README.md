@@ -1,8 +1,52 @@
 # aws-hashcat
 
-Hashcat benchmarks on AWS instances. Files are named `${INSTANCE_TYPE}.v${MAJOR}.${MINOR}.${PATCH}.${RUNTIME}.txt`, where the runtime is `cuda` or `opencl`, for example `g4dn.12xlarge.v6.2.3.cuda.txt`.
+Hashcat benchmarks on AWS instances. Results are JSON files in [`results/`](results), named `${INSTANCE_TYPE}.v${MAJOR}.${MINOR}.${PATCH}.${RUNTIME}.json`, where the runtime is `cuda` or `opencl`, for example `results/g4dn.12xlarge.v8.1.0.cuda.json`.
 
-Dev-build suffixes such as `-591-g4734d112b` are stripped from the hashcat version. If you rerun the same instance type on the same version, the new run overwrites the file, and earlier runs stay in git history.
+Dev-build suffixes such as `-591-g4734d112b` are stripped from the hashcat version in the file name. If you rerun the same instance type on the same version, the new run overwrites the file, and earlier runs stay in git history.
+
+The `.txt` files in the repository root are older benchmarks in hashcat's human-readable output.
+
+## Result format
+
+Each result combines the AWS instance, its GPUs, the software versions and hashcat's default benchmark list (107 hash modes in v8.1.0). For example:
+
+```json
+{
+  "schema_version": 1,
+  "instance_type": "g4dn.12xlarge",
+  "runtime": "cuda",
+  "hashcat": { "version": "v8.1.0", "version_full": "v8.1.0", "image": "ghcr.io/javydekoning/hashcat@sha256:…" },
+  "host": {
+    "region": "us-east-1",
+    "availability_zone": "us-east-1b",
+    "ami_id": "ami-…",
+    "gpus": [
+      { "index": 0, "name": "Tesla T4", "driver_version": "620.70.10", "memory_total_mib": 15360, "power_limit_w": 70.0, "pci_bus_id": "00000000:00:1B.0" }
+    ]
+  },
+  "run": {
+    "started_at": "2026-12-30T17:57:40Z", "finished_at": "2026-12-30T18:23:55Z", "github_run_id": "…",
+    "hash_mode_count": 106, "default_hash_mode_count": 107, "skipped_hash_modes": [ 35400 ]
+  },
+  "backend_info": { "SystemInfo": { … }, "CUDAInfo": { "Version": "13.5", "BackendDevices": [ … ] } },
+  "results": [
+    {
+      "hash_mode": 0, "name": "MD5", "category": "Raw Hash", "slow_hash": false,
+      "speed": 84000000000, "all_devices": true,
+      "devices": [ { "device_id": 1, "name": "Tesla T4", "speed": 21000000000, "exec_msec": 63.55, "corespeed_mhz": 1590, "memoryspeed_mhz": 5000 } ]
+    }
+  ]
+}
+```
+
+* `speed` is in hashes per second. A result's `speed` is the sum over all devices.
+* `backend_info` is the unmodified output of `hashcat --backend-info --json`.
+* `results` is sorted by hash mode. A hash mode that hashcat skipped on this hardware, for example because its kernel does not compile, is missing from `results` and listed in `run.skipped_hash_modes`. A run is rejected if more than 5% of hashcat's default list is skipped.
+* hashcat can also leave out a single device for a hash mode, for example for lack of memory. `all_devices` is then `false`, and `speed` covers only the devices listed.
+* A device's `device_id` and `name` are hashcat's, as in `backend_info`. `host.gpus` is what `nvidia-smi` reports, with its own 0-based `index`.
+* A clock that hashcat cannot read (`corespeed_mhz`, `memoryspeed_mhz`) is `null`.
+
+The result is built by [`.github/scripts/build_result.py`](.github/scripts/build_result.py) from hashcat's `--json` output, which hashcat has supported since v8.1.0. hashcat's JSON only contains the hash modes it benchmarked, so the workflow reads the default list from hashcat's `src/benchmark.c` for the same version.
 
 Benchmarks are run using:
 
@@ -37,15 +81,15 @@ The instance has no public IP. The account's VPC Block Public Access setting (`b
 A run does the following:
 
 1. Checks the instance type with EC2, then deploys TempHashCatStack, and HashCatBaseStack if it changed.
-2. The instance runs the [userdata script](cdk/userdata/bootstrap.sh). It uploads the benchmark and its logs to `runs/<run id>/` in the bucket, then terminates itself, at the latest 150 minutes after it boots.
-3. The workflow waits for the instance to terminate, downloads those files as the `benchmark` artifact, and always destroys TempHashCatStack, also when the run fails or is cancelled.
-4. A separate job commits the benchmark to the branch the workflow ran on. It only does this if the benchmark is complete. A single hash mode may fail while hashcat carries on, but the run fails if hashcat aborted, which leaves its last hash mode without a `Speed` line, or if more than 5% of the hash modes have no result.
+2. The instance runs the [userdata script](cdk/userdata/bootstrap.sh). It collects hashcat's `--backend-info`, `--hash-info` and `--benchmark` output as JSON, plus the instance metadata, and uploads these and its logs to `runs/<run id>/` in the bucket, then terminates itself, at the latest 150 minutes after it boots.
+3. The workflow waits for the instance to terminate, builds the result from those files, keeps the files and the result as the `benchmark` artifact, and always destroys TempHashCatStack, also when the run fails or is cancelled.
+4. A separate job commits the result to `results/` on the branch the workflow ran on. It only does this if the benchmark is complete. A single hash mode may fail while hashcat carries on and still exits with 0, but if hashcat aborts the run, it exits non-zero and the run fails.
 
-The instance has no GitHub credentials. Its role may only write to `runs/` in the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the job output shows the end of the instance log and any systemd daemon-reloads on the instance. The full log and systemd's messages, timestamped in seconds since boot, are in the artifact. hashcat's error messages and exit code are in that log, not in the benchmark file.
+The instance has no GitHub credentials. Its role may only write to `runs/` in the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the job output shows the reason, hashcat's error output, the end of the instance log and any systemd daemon-reloads on the instance. The artifact also holds everything the instance uploaded: hashcat's raw output, its errors in `hashcat.stderr.log`, its exit code in `metadata.txt`, the instance log, and systemd's messages timestamped in seconds since boot.
 
 One benchmark runs at a time; further runs queue. **RunBenchmark** refuses to start while a TempHashCatStack from an earlier run is left behind. **DestroyCdkStack** removes such a stack, and never touches HashCatBaseStack: it runs every 6 hours and can also be started by hand. GitHub switches off schedules in public repositories after 60 days without activity, so every **RunBenchmark** run switches the schedule back on.
 
-All workflows that use AWS run in the `us-east-1` GitHub environment, which only allows the `master` and `ci` branches. They need to be merged to `master` before they can be started. Pull requests are checked by the **CI** workflow, which synthesizes both stacks offline and lints the shell scripts.
+All workflows that use AWS run in the `us-east-1` GitHub environment, which only allows the `master` and `ci` branches. They need to be merged to `master` before they can be started. Pull requests are checked by the **CI** workflow, which synthesizes both stacks offline, lints the shell scripts and runs the result builder's unit tests.
 
 ### AWS authentication (OIDC)
 

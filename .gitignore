@@ -1,2 +1,5 @@
 # Local oh-my-claudecode state; never commit it.
 .omc/
+
+# Python bytecode from running .github/scripts tests locally.
+__pycache__/

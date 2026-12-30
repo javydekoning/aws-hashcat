@@ -1,23 +1,25 @@
 #!/bin/bash
 # User data for a RunBenchmark instance; cdk/index.ts exports RESULTS_BUCKET and RESULTS_PREFIX first.
-# The instance never talks to GitHub: it uploads the benchmark to S3 and the workflow commits it.
+# The instance never talks to GitHub: it uploads hashcat's raw JSON output and some metadata to S3,
+# and the workflow combines them into results/<instance>.<version>.cuda.json (.github/scripts/build_result.py).
 set -uo pipefail
 export HOME=/root # cloud-init does not always set it
 
-# However this script ends, upload its logs (the workflow shows them when a run fails) and terminate.
-# Instance-initiated shutdown is set to terminate in the launch template. systemd's own messages,
-# with seconds since boot, show host events (unit starts, reloads) to line up with hashcat's output.
+# However this script ends, upload what it collected and its logs (the workflow shows them when a run
+# fails) and terminate. Instance-initiated shutdown is set to terminate in the launch template.
+# systemd's own messages, with seconds since boot, show host events (unit starts, reloads) to line up
+# with hashcat's output.
+WORK=$(mktemp -d)
 finish() {
-  local dest="s3://${RESULTS_BUCKET:-}/${RESULTS_PREFIX:-}"
-  journalctl -b --no-pager -o short-monotonic _PID=1 > /tmp/systemd.log 2>&1 || true
-  aws s3 cp /tmp/systemd.log "$dest/systemd.log" || true
-  aws s3 cp /var/log/cloud-init-output.log "$dest/cloud-init-output.log" || true
+  journalctl -b --no-pager -o short-monotonic _PID=1 > "$WORK/systemd.log" 2>&1 || true
+  cp /var/log/cloud-init-output.log "$WORK/" || true
+  aws s3 cp "$WORK" "s3://${RESULTS_BUCKET:-}/${RESULTS_PREFIX:-}/" --recursive --no-progress || true
   shutdown -h now
 }
 trap finish EXIT
 shutdown -h +150 # hard stop in case anything hangs
 set -e
-cd "$(mktemp -d)"
+cd "$WORK"
 
 IMAGE=ghcr.io/javydekoning/hashcat:cuda
 
@@ -39,19 +41,38 @@ gpu_run() {
   docker run --rm --gpus all "${devices[@]}" "$IMAGE" "$@"
 }
 
-# Dev builds report a git-describe version (e.g. v6.2.6-591-g4734d112b); keep only vMAJOR.MINOR.PATCH.
-HCVER_RAW=$(gpu_run hashcat --version | tail -n 1)
-HCVER=$(grep -oE '^v[0-9]+\.[0-9]+\.[0-9]+' <<< "$HCVER_RAW" || echo "$HCVER_RAW")
+# Read the instance metadata now: the IMDS token expires long before the benchmark is done.
 IMDS_TOKEN=$(curl -sf -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')
-INSTANCE_TYPE=$(curl -sf -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" http://169.254.169.254/latest/meta-data/instance-type)
-FILE=$INSTANCE_TYPE.$HCVER.cuda.txt
+imds() { curl -sf -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" "http://169.254.169.254/latest/meta-data/$1"; }
+INSTANCE_TYPE=$(imds instance-type)
+AVAILABILITY_ZONE=$(imds placement/availability-zone)
+REGION=$(imds placement/region)
+AMI_ID=$(imds ami-id)
+IMAGE_DIGEST=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE")
+STARTED_AT=$(date -u +%FT%TZ)
 
-nvidia-smi > "$FILE"
-# hashcat's exit code is no reliable success signal in benchmark mode, so the workflow checks the
-# output instead; the code is logged for debugging. hashcat's errors go to stderr, i.e. the log.
-gpu_run hashcat -I >> "$FILE" || true
+# With --json --quiet hashcat prints JSON on stdout, but warnings go there as well (the result
+# builder copes with that); errors go to hashcat.stderr.log.
+gpu_run hashcat --version > hashcat-version.txt
+gpu_run hashcat --backend-info --json --quiet > backend-info.json 2>> hashcat.stderr.log || true
+gpu_run hashcat --hash-info --json --quiet > hash-info.json 2>> hashcat.stderr.log || true # names of the hash modes
+nvidia-smi --query-gpu=index,name,driver_version,memory.total,power.limit,pci.bus_id \
+  --format=csv,noheader,nounits > nvidia-smi.csv
+# One JSON line per hash mode of the default benchmark list. hashcat skips a mode that fails and
+# carries on, and only exits non-zero when it aborts the whole run, so the exit code is recorded.
 rc=0
-gpu_run hashcat -b >> "$FILE" || rc=$?
-echo "hashcat -b exited with code $rc"
+gpu_run hashcat --benchmark --json --quiet > benchmark.jsonl 2>> hashcat.stderr.log || rc=$?
+echo "hashcat --benchmark exited with code $rc"
 
-aws s3 cp "$FILE" "s3://$RESULTS_BUCKET/$RESULTS_PREFIX/$FILE"
+# Written last: the result builder takes a missing metadata.txt as a run that did not finish.
+cat > metadata.txt <<EOF
+runtime=cuda
+instance_type=$INSTANCE_TYPE
+availability_zone=$AVAILABILITY_ZONE
+region=$REGION
+ami_id=$AMI_ID
+image=$IMAGE_DIGEST
+started_at=$STARTED_AT
+finished_at=$(date -u +%FT%TZ)
+hashcat_exit_code=$rc
+EOF
