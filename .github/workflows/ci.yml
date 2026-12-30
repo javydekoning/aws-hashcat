@@ -37,7 +37,10 @@ jobs:
           CDK_DEFAULT_ACCOUNT: '123456789012'
           AWS_DEFAULT_REGION: us-east-1
           EC2_INSTANCE_TYPE: g4dn.xlarge
-        run: npx ts-node --prefer-ts-exts index.ts && test -s cdk.out/TempHashCatStack.template.json
+        run: |
+          npx ts-node --prefer-ts-exts index.ts
+          test -s cdk.out/HashCatBaseStack.template.json
+          test -s cdk.out/TempHashCatStack.template.json
 
       - name: Lint shell scripts
         run: shellcheck cdk/userdata/bootstrap.sh .github/scripts/*.sh

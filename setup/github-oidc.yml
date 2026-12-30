@@ -28,12 +28,6 @@ Parameters:
     Type: String
     Default: TempHashCatStack
     Description: Name of the CDK stack that cdk/index.ts deploys.
-  ResultsBucketPattern:
-    Type: String
-    Default: temphashcatstack-results*
-    Description: >-
-      Name pattern of the stack's results bucket. CloudFormation names it
-      <lowercase stack name>-<logical id>-<random>, and the CDK logical id starts with "Results".
 
 Conditions:
   CreateOidcProvider: !Equals [!Ref ExistingOidcProviderArn, '']
@@ -98,15 +92,25 @@ Resources:
                 Condition:
                   'Null':
                     'aws:ResourceTag/hashcat-run-id': 'false'
-              # Fetch the benchmark and the instance log the instance uploaded.
+              # Fetch the benchmark and log a run's instance uploaded to runs/<run id>/ in the
+              # results bucket of HashCatBaseStack (aws-hashcat-results-<account>-<region>).
               - Sid: ListBenchmarkResults
                 Effect: Allow
                 Action: s3:ListBucket
-                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ResultsBucketPattern}'
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::aws-hashcat-results-${AWS::AccountId}-*'
+                Condition:
+                  StringLike:
+                    's3:prefix': 'runs/*'
+                  # Bucket names are global: never read a bucket of that name owned by someone else.
+                  StringEquals:
+                    'aws:ResourceAccount': !Ref AWS::AccountId
               - Sid: ReadBenchmarkResults
                 Effect: Allow
                 Action: s3:GetObject
-                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ResultsBucketPattern}/*'
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::aws-hashcat-results-${AWS::AccountId}-*/runs/*'
+                Condition:
+                  StringEquals:
+                    'aws:ResourceAccount': !Ref AWS::AccountId
 
 Outputs:
   RoleArn:

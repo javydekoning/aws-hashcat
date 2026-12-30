@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Terminates any benchmark instance that is still running, then deletes the CDK stack.
-# The instance normally terminates itself; this covers cancelled and timed-out runs, so the VPC
-# can be deleted without an instance still holding a network interface in it.
+# Terminates any benchmark instance that is still running, then deletes the per-run CDK stack
+# ($STACK_NAME). The long-lived HashCatBaseStack (VPC, bucket, role) is left in place.
+# The instance normally terminates itself; this covers cancelled and timed-out runs. It does not
+# rely on CloudFormation terminating the fleet's instance when it deletes the fleet.
 set -euo pipefail
+stack=${STACK_NAME:?STACK_NAME must be set}
 cd "$(dirname "$0")/../../cdk"
 
 terminate_leftovers() {
@@ -14,17 +16,18 @@ terminate_leftovers() {
   if ((${#ids[@]} > 0)); then
     echo "Terminating benchmark instances that are still running: ${ids[*]}"
     aws ec2 terminate-instances --instance-ids "${ids[@]}" >/dev/null
-    # The waiter gives up after 10 minutes. Don't let that block the delete; the retry below
-    # handles an instance that is slow to go.
+    # The waiter gives up after 10 minutes; don't let a slow instance block the delete.
     aws ec2 wait instance-terminated --instance-ids "${ids[@]}" ||
       echo "::warning::Instances ${ids[*]} have not terminated yet"
   fi
 }
 
 terminate_leftovers
-if ! npx cdk destroy --force; then
-  # After a cancelled deploy the fleet can still launch its instance, which blocks deleting the VPC.
+if ! npx cdk destroy "$stack" --exclusively --force; then
   echo "::warning::cdk destroy failed; terminating benchmark instances again and retrying once"
   terminate_leftovers
-  npx cdk destroy --force
+  npx cdk destroy "$stack" --exclusively --force
 fi
+# After a cancelled deploy the fleet can still launch its instance after the first sweep. The fleet
+# is gone now, so nothing new can start: sweep once more.
+terminate_leftovers

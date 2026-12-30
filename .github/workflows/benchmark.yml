@@ -90,9 +90,11 @@ jobs:
         env:
           CDK_DEFAULT_ACCOUNT: ${{ steps.aws.outputs.aws-account-id }}
         run: |
-          npx cdk deploy --require-approval never --outputs-file outputs.json
+          # Also deploys HashCatBaseStack first when it changed (it is a dependency).
+          npx cdk deploy "$STACK_NAME" --require-approval never --outputs-file outputs.json
           jq -r --arg stack "$STACK_NAME" \
-            '.[$stack] | "fleet-id=\(.FleetId)", "bucket=\(.ResultsBucket)"' outputs.json >> "$GITHUB_OUTPUT"
+            '.[$stack] | "fleet-id=\(.FleetId)", "bucket=\(.ResultsBucket)", "prefix=\(.ResultsPrefix)"' \
+            outputs.json >> "$GITHUB_OUTPUT"
 
       - name: Wait for the benchmark to finish
         timeout-minutes: 180 # the instance stops itself 150 minutes after it boots
@@ -104,7 +106,8 @@ jobs:
         if: always() && steps.deploy.outcome == 'success'
         env:
           BUCKET: ${{ steps.deploy.outputs.bucket }}
-        run: aws s3 cp "s3://$BUCKET/" results/ --recursive
+          PREFIX: ${{ steps.deploy.outputs.prefix }}
+        run: aws s3 cp "s3://$BUCKET/$PREFIX/" results/ --recursive
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.deploy.outcome == 'success'
@@ -120,10 +123,16 @@ jobs:
           shopt -s nullglob
           files=(results/*.txt)
           file=${files[0]##*/}
+          # A single hash mode may fail while hashcat carries on (e.g. a kernel that does not compile),
+          # but when hashcat aborts, the hash mode it was working on is left without a Speed line.
+          # Accept the file if the last hash mode has a result and at most 5% of the modes have none.
+          complete='/^\* Hash-Mode/ { if (open) missing++; modes++; open = 1 }
+                    /^Speed\.#/    { open = 0 }
+                    END { exit !(modes > 0 && !open && missing * 20 <= modes) }'
           if ((${#files[@]} != 1)) ||
               [[ ! "$file" =~ ^[a-z0-9.-]+\.v[0-9]+\.[0-9]+\.[0-9]+\.(cuda|opencl)\.txt$ ]] ||
-              ! grep -q '^Speed\.#' "${files[0]}" || ! grep -q '^Stopped:' "${files[0]}"; then
-            echo "::error::The instance did not produce a complete benchmark (found: ${files[*]##*/}); it needs Speed lines and hashcat's closing Stopped line."
+              ! awk "$complete" "${files[0]}"; then
+            echo "::error::The instance did not produce a complete benchmark (found: ${files[*]##*/}): hashcat stopped early, or more than 5% of the hash modes have no result."
             echo "Last lines of the instance log (full log in the 'benchmark' artifact):"
             tail -n 60 results/cloud-init-output.log 2>/dev/null || echo "(the instance uploaded no log)"
             exit 1

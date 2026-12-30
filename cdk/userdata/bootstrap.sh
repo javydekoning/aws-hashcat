@@ -1,5 +1,5 @@
 #!/bin/bash
-# User data for a RunBenchmark instance; cdk/index.ts runs it after `export RESULTS_BUCKET=...`.
+# User data for a RunBenchmark instance; cdk/index.ts exports RESULTS_BUCKET and RESULTS_PREFIX first.
 # The instance never talks to GitHub: it uploads the benchmark to S3 and the workflow commits it.
 set -uo pipefail
 export HOME=/root # cloud-init does not always set it
@@ -7,7 +7,7 @@ export HOME=/root # cloud-init does not always set it
 # However this script ends, upload its log (the workflow shows it when a run fails) and terminate.
 # Instance-initiated shutdown is set to terminate in the launch template.
 finish() {
-  aws s3 cp /var/log/cloud-init-output.log "s3://${RESULTS_BUCKET:-}/cloud-init-output.log" || true
+  aws s3 cp /var/log/cloud-init-output.log "s3://${RESULTS_BUCKET:-}/${RESULTS_PREFIX:-}/cloud-init-output.log" || true
   shutdown -h now
 }
 trap finish EXIT
@@ -30,8 +30,11 @@ INSTANCE_TYPE=$(curl -sf -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" http://169.2
 FILE=$INSTANCE_TYPE.$HCVER.cuda.txt
 
 nvidia-smi > "$FILE"
-# hashcat's exit code is no success signal in benchmark mode; the workflow checks the output instead.
+# hashcat's exit code is no reliable success signal in benchmark mode, so the workflow checks the
+# output instead; the code is logged for debugging. hashcat's errors go to stderr, i.e. the log.
 docker run --rm --gpus all "$IMAGE" hashcat -I >> "$FILE" || true
-docker run --rm --gpus all "$IMAGE" hashcat -b >> "$FILE" || true
+rc=0
+docker run --rm --gpus all "$IMAGE" hashcat -b >> "$FILE" || rc=$?
+echo "hashcat -b exited with code $rc"
 
-aws s3 cp "$FILE" "s3://$RESULTS_BUCKET/$FILE"
+aws s3 cp "$FILE" "s3://$RESULTS_BUCKET/$RESULTS_PREFIX/$FILE"
