@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "enabledManagers": ["github-actions", "npm"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Raise package.json ranges along with the lockfile, so package.json shows what is actually installed.",
+      "matchManagers": ["npm"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Update the CDK CLI and library in one PR: a newer aws-cdk-lib can require a newer CLI.",
+      "matchPackageNames": ["aws-cdk", "aws-cdk-lib", "constructs"],
+      "groupName": "AWS CDK"
+    }
+  ]
+}
