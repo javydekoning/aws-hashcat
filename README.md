@@ -39,7 +39,7 @@ A run does the following:
 3. The workflow waits for the instance to terminate, downloads both files as the `benchmark` artifact, and always destroys TempHashCatStack, also when the run fails or is cancelled.
 4. A separate job commits the benchmark to the branch the workflow ran on. It only does this if the benchmark is complete. A single hash mode may fail while hashcat carries on, but the run fails if hashcat aborted, which leaves its last hash mode without a `Speed` line, or if more than 5% of the hash modes have no result.
 
-The instance has no GitHub credentials. Its role may only write to `runs/` in the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the end of the instance log is printed in the job output, and the full log is in the artifact. hashcat's error messages and exit code are in that log, not in the benchmark file.
+The instance has no GitHub credentials. Its role may only write to `runs/` in the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the job output shows the end of the instance log and any systemd reloads on the instance. The full log and systemd's messages, timestamped in seconds since boot, are in the artifact. hashcat's error messages and exit code are in that log, not in the benchmark file.
 
 One benchmark runs at a time; further runs queue. **RunBenchmark** refuses to start while a TempHashCatStack from an earlier run is left behind. **DestroyCdkStack** removes such a stack, and never touches HashCatBaseStack: it runs every 6 hours and can also be started by hand. GitHub switches off schedules in public repositories after 60 days without activity, so every **RunBenchmark** run switches the schedule back on.
 
