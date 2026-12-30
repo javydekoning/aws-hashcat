@@ -1,0 +1,1964 @@
+{
+  "schema_version": 1,
+  "instance_type": "g4dn.xlarge",
+  "runtime": "cuda",
+  "hashcat": {
+    "version": "v8.1.0",
+    "version_full": "v8.1.0",
+    "image": "ghcr.io/javydekoning/hashcat@sha256:237e1f90c8014b3501438bed851828882cef245a47618d9f3be64c3b997252f8"
+  },
+  "host": {
+    "region": "us-east-1",
+    "availability_zone": "us-east-1c",
+    "ami_id": "ami-033deb77b8b2e7c35",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "driver_version": "620.70.10",
+        "memory_total_mib": 15360,
+        "power_limit_w": 70.0,
+        "pci_bus_id": "00000000:00:1E.0"
+      }
+    ]
+  },
+  "run": {
+    "started_at": "2026-12-30T20:20:36Z",
+    "finished_at": "2026-12-30T20:46:57Z",
+    "github_run_id": "52831755846",
+    "hash_mode_count": 106,
+    "default_hash_mode_count": 107,
+    "skipped_hash_modes": [
+      35400
+    ]
+  },
+  "backend_info": {
+    "CUDAInfo": {
+      "Version": "13.5",
+      "BackendDevices": [
+        {
+          "DeviceID": "01",
+          "Name": "Tesla T4",
+          "Processors": "40",
+          "PreferredThreadSize": "32",
+          "Clock": "1590",
+          "MemoryTotal": "14926 MB",
+          "MemoryFree": "14821 MB",
+          "MemoryUnified": "0",
+          "LocalMemory": "64 MB",
+          "PCIAddrBDFe": "0000:00:03.6"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "hash_mode": 0,
+      "name": "MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 23407344783,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 23407344783,
+          "exec_msec": 75.34,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 20,
+      "name": "md5($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 12242194087,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 12242194087,
+          "exec_msec": 76.95,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 100,
+      "name": "SHA1",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 8161773549,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 8161773549,
+          "exec_msec": 96.16,
+          "corespeed_mhz": 1230,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 120,
+      "name": "sha1($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 5848518293,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 5848518293,
+          "exec_msec": 93.05,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 300,
+      "name": "MySQL4.1/MySQL5",
+      "category": "Database Server",
+      "slow_hash": false,
+      "speed": 3428063033,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3428063033,
+          "exec_msec": 91.64,
+          "corespeed_mhz": 1350,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 400,
+      "name": "phpass",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 7134877,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 7134877,
+          "exec_msec": 61.11,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 500,
+      "name": "md5crypt, MD5 (Unix), Cisco-IOS $1$ (MD5)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 10978587,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 10978587,
+          "exec_msec": 80.21,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 600,
+      "name": "BLAKE2b-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 1753159439,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1753159439,
+          "exec_msec": 95.57,
+          "corespeed_mhz": 1230,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 900,
+      "name": "MD4",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 42418427431,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 42418427431,
+          "exec_msec": 94.82,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1000,
+      "name": "NTLM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 48256631726,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 48256631726,
+          "exec_msec": 102.04,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1100,
+      "name": "Domain Cached Credentials (DCC), MS Cache",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 11574123460,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 11574123460,
+          "exec_msec": 77.51,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1400,
+      "name": "SHA2-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 3070693720,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3070693720,
+          "exec_msec": 95.44,
+          "corespeed_mhz": 1335,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1420,
+      "name": "sha256($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 2733482321,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 2733482321,
+          "exec_msec": 91.92,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1500,
+      "name": "descrypt, DES (Unix), Traditional DES",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 718332272,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 718332272,
+          "exec_msec": 87.45,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1600,
+      "name": "Apache $apr1$ MD5, md5apr1, MD5 (APR)",
+      "category": "Network Server",
+      "slow_hash": true,
+      "speed": 9965386,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 9965386,
+          "exec_msec": 86.5,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1700,
+      "name": "SHA2-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 1077176885,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1077176885,
+          "exec_msec": 93.25,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1720,
+      "name": "sha512($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 1020272988,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1020272988,
+          "exec_msec": 93.73,
+          "corespeed_mhz": 1335,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 1800,
+      "name": "sha512crypt $6$, SHA512 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 118315,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 118315,
+          "exec_msec": 90.89,
+          "corespeed_mhz": 1095,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 2100,
+      "name": "Domain Cached Credentials 2 (DCC2), MS Cache 2",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 307504,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 307504,
+          "exec_msec": 99.2,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 2811,
+      "name": "MyBB 1.2+, IPB2+ (Invision Power Board)",
+      "category": "Forums, CMS, E-Commerce",
+      "slow_hash": false,
+      "speed": 4715660424,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 4715660424,
+          "exec_msec": 88.81,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 3000,
+      "name": "LM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 25532344153,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 25532344153,
+          "exec_msec": 52.45,
+          "corespeed_mhz": 1320,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 3200,
+      "name": "bcrypt $2*$, Blowfish (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 30679,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 30679,
+          "exec_msec": 81.46,
+          "corespeed_mhz": 1590,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 5100,
+      "name": "Half MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 14495452792,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 14495452792,
+          "exec_msec": 92.5,
+          "corespeed_mhz": 1245,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 5500,
+      "name": "NetNTLMv1 / NetNTLMv1+ESS",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 23097998451,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 23097998451,
+          "exec_msec": 77.97,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 5600,
+      "name": "NetNTLMv2",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 1598717440,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1598717440,
+          "exec_msec": 92.39,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 5700,
+      "name": "Cisco-IOS type 4 (SHA256)",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 3199952833,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3199952833,
+          "exec_msec": 91.56,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 6800,
+      "name": "LastPass + LastPass sniffed",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 12980,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 12980,
+          "exec_msec": 93.42,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 7400,
+      "name": "sha256crypt $5$, SHA256 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 255582,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 255582,
+          "exec_msec": 90.52,
+          "corespeed_mhz": 1365,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 8300,
+      "name": "DNSSEC (NSEC3)",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 2808267775,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 2808267775,
+          "exec_msec": 89.43,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 8900,
+      "name": "scrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 3907,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3907,
+          "exec_msec": 36.81,
+          "corespeed_mhz": 1155,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 9300,
+      "name": "Cisco-IOS $9$ (scrypt)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 23715,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 23715,
+          "exec_msec": 18.99,
+          "corespeed_mhz": 660,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 9400,
+      "name": "MS Office 2007",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 126394,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 126394,
+          "exec_msec": 98.28,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 9500,
+      "name": "MS Office 2010",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 63031,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 63031,
+          "exec_msec": 98.57,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 9600,
+      "name": "MS Office 2013",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 9448,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 9448,
+          "exec_msec": 97.08,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 9700,
+      "name": "MS Office <= 2003 $0/$1, MD5 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 443364414,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 443364414,
+          "exec_msec": 92.59,
+          "corespeed_mhz": 1440,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 9800,
+      "name": "MS Office <= 2003 $3/$4, SHA1 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 481327813,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 481327813,
+          "exec_msec": 85.25,
+          "corespeed_mhz": 1440,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 10400,
+      "name": "PDF 1.1 - 1.3 (Acrobat 2 - 4)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 546466980,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 546466980,
+          "exec_msec": 76.74,
+          "corespeed_mhz": 1425,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 10500,
+      "name": "PDF 1.4 - 1.6 (Acrobat 5 - 8)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 28067338,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 28067338,
+          "exec_msec": 40.99,
+          "corespeed_mhz": 1365,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 10510,
+      "name": "PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 23774323,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 23774323,
+          "exec_msec": 49.19,
+          "corespeed_mhz": 1440,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 10600,
+      "name": "PDF 1.7 Level 3 (Acrobat 9)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 3189600407,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3189600407,
+          "exec_msec": 91.88,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 10700,
+      "name": "PDF 1.7 Level 8 (Acrobat 10 - 11)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 51907,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 51907,
+          "exec_msec": 91.93,
+          "corespeed_mhz": 1425,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 10820,
+      "name": "sha384($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 939687596,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 939687596,
+          "exec_msec": 93.72,
+          "corespeed_mhz": 1395,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 11300,
+      "name": "Bitcoin/Litecoin wallet.dat",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 4720,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 4720,
+          "exec_msec": 93.45,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 11500,
+      "name": "CRC32",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 7662314319,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 7662314319,
+          "exec_msec": 54.69,
+          "corespeed_mhz": 1590,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 11600,
+      "name": "7-Zip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 327132,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 327132,
+          "exec_msec": 93.06,
+          "corespeed_mhz": 1050,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 11700,
+      "name": "GOST R 34.11-2012 (Streebog) 256-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 44892184,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 44892184,
+          "exec_msec": 91.17,
+          "corespeed_mhz": 1590,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 11800,
+      "name": "GOST R 34.11-2012 (Streebog) 512-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 44671515,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 44671515,
+          "exec_msec": 91.64,
+          "corespeed_mhz": 1590,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 12200,
+      "name": "eCryptfs",
+      "category": "File-Based Encryption (FBE)",
+      "slow_hash": true,
+      "speed": 14472,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 14472,
+          "exec_msec": 93.23,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 12500,
+      "name": "RAR3-hp",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 52369,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 52369,
+          "exec_msec": 84.83,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 13000,
+      "name": "RAR5",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 38608,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 38608,
+          "exec_msec": 92.38,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 13100,
+      "name": "Kerberos 5, etype 23, TGS-REP",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 466936287,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 466936287,
+          "exec_msec": 89.72,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 13400,
+      "name": "KeePass (KDBX v2/v3)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 29404,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 29404,
+          "exec_msec": 91.81,
+          "corespeed_mhz": 1590,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 13600,
+      "name": "WinZip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 3007403,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3007403,
+          "exec_msec": 88.44,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 14000,
+      "name": "DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 25002541371,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 25002541371,
+          "exec_msec": 53.63,
+          "corespeed_mhz": 1350,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 14100,
+      "name": "3DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 2209432005,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 2209432005,
+          "exec_msec": 94.91,
+          "corespeed_mhz": 1425,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 15300,
+      "name": "DPAPI masterkey file v1 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 64154,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 64154,
+          "exec_msec": 92.52,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 15600,
+      "name": "Ethereum Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1236225,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1236225,
+          "exec_msec": 84.35,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 15700,
+      "name": "Ethereum Wallet, SCRYPT",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 35,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 35,
+          "exec_msec": 119.87,
+          "corespeed_mhz": 1560,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 15900,
+      "name": "DPAPI masterkey file v2 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 35235,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 35235,
+          "exec_msec": 96.17,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 16300,
+      "name": "Ethereum Pre-Sale Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 633913,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 633913,
+          "exec_msec": 94.03,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 16600,
+      "name": "Electrum Wallet (Salt-Type 1-3)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 689781909,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 689781909,
+          "exec_msec": 93.46,
+          "corespeed_mhz": 1320,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 16700,
+      "name": "FileVault 2",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 64917,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 64917,
+          "exec_msec": 89.75,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 17010,
+      "name": "GPG (AES-128/AES-256 (SHA-1($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 3213277,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3213277,
+          "exec_msec": 92.36,
+          "corespeed_mhz": 975,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 17030,
+      "name": "GPG (AES-128/AES-256 (SHA-256($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 1555258,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1555258,
+          "exec_msec": 93.35,
+          "corespeed_mhz": 1185,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 17200,
+      "name": "PKZIP (Compressed)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 1617175157,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1617175157,
+          "exec_msec": 111.77,
+          "corespeed_mhz": 1515,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 17220,
+      "name": "PKZIP (Compressed Multi-File)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 4984760162,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 4984760162,
+          "exec_msec": 81.95,
+          "corespeed_mhz": 1395,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 17400,
+      "name": "SHA3-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 796503766,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 796503766,
+          "exec_msec": 78.86,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 17600,
+      "name": "SHA3-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 713918174,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 713918174,
+          "exec_msec": 88.0,
+          "corespeed_mhz": 1320,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 18100,
+      "name": "TOTP (HMAC-SHA1)",
+      "category": "One-Time Password",
+      "slow_hash": false,
+      "speed": 1308694539,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1308694539,
+          "exec_msec": 96.03,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 18300,
+      "name": "Apple File System (APFS)",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 63111,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 63111,
+          "exec_msec": 90.29,
+          "corespeed_mhz": 1320,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 18700,
+      "name": "Java Object hashCode()",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 207422378252,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 207422378252,
+          "exec_msec": 74.06,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 20500,
+      "name": "PKZIP Master Key",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 70695587540,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 70695587540,
+          "exec_msec": 52.28,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 21700,
+      "name": "Electrum Wallet (Salt-Type 4)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 444201,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 444201,
+          "exec_msec": 91.33,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 21800,
+      "name": "Electrum Wallet (Salt-Type 5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 442910,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 442910,
+          "exec_msec": 91.52,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 22000,
+      "name": "WPA-PBKDF2-PMKID+EAPOL",
+      "category": "Network Protocol",
+      "slow_hash": true,
+      "speed": 381022,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 381022,
+          "exec_msec": 80.24,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 22100,
+      "name": "BitLocker",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 1337,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1337,
+          "exec_msec": 89.41,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 22500,
+      "name": "MultiBit Classic .key (MD5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 836726709,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 836726709,
+          "exec_msec": 93.13,
+          "corespeed_mhz": 1470,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 22700,
+      "name": "MultiBit HD (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 3923,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3923,
+          "exec_msec": 36.71,
+          "corespeed_mhz": 1155,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 22921,
+      "name": "RSA/DSA/EC/OpenSSH Private Keys ($6$)",
+      "category": "Private Key",
+      "slow_hash": false,
+      "speed": 1503595344,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1503595344,
+          "exec_msec": 83.56,
+          "corespeed_mhz": 1380,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 23100,
+      "name": "Apple Keychain",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 1531342,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1531342,
+          "exec_msec": 92.14,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 23400,
+      "name": "Bitwarden",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 12992,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 12992,
+          "exec_msec": 93.31,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 23800,
+      "name": "RAR3-p (Compressed)",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 38945,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 38945,
+          "exec_msec": 96.23,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 25500,
+      "name": "Stargazer Stellar Wallet XLM",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 315107,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 315107,
+          "exec_msec": 77.28,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 26100,
+      "name": "Mozilla key4.db",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 129752,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 129752,
+          "exec_msec": 85.66,
+          "corespeed_mhz": 1335,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 26401,
+      "name": "AES-128-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 1864260318,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1864260318,
+          "exec_msec": 90.0,
+          "corespeed_mhz": 1590,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 26403,
+      "name": "AES-256-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 1322354504,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 1322354504,
+          "exec_msec": 100.58,
+          "corespeed_mhz": 1575,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 26610,
+      "name": "MetaMask Wallet (short hash, plaintext check)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 126398,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 126398,
+          "exec_msec": 86.61,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 27700,
+      "name": "MultiBit Classic .wallet (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 3959,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3959,
+          "exec_msec": 36.13,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 28100,
+      "name": "Windows Hello PIN/Password",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 126824,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 126824,
+          "exec_msec": 93.25,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 29341,
+      "name": "TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 511863,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 511863,
+          "exec_msec": 91.99,
+          "corespeed_mhz": 1500,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 29421,
+      "name": "VeraCrypt SHA512 + XTS 512 bit",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 824,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 824,
+          "exec_msec": 39.7,
+          "corespeed_mhz": 1425,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 29511,
+      "name": "LUKS v1 SHA-1 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 20653,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 20653,
+          "exec_msec": 89.67,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 31000,
+      "name": "BLAKE2s-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 4467842249,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 4467842249,
+          "exec_msec": 93.63,
+          "corespeed_mhz": 1230,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 31100,
+      "name": "ShangMi 3 (SM3)",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 3070338202,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3070338202,
+          "exec_msec": 95.49,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 31900,
+      "name": "MetaMask Mobile Wallet",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 91013,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 91013,
+          "exec_msec": 89.59,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 33700,
+      "name": "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 126523,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 126523,
+          "exec_msec": 86.48,
+          "corespeed_mhz": 1290,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 34000,
+      "name": "Argon2",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 450,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 450,
+          "exec_msec": 80.89,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 34100,
+      "name": "LUKS v2 argon2 + SHA-256 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 10,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 10,
+          "exec_msec": 71.04,
+          "corespeed_mhz": 1575,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 34300,
+      "name": "KeePass Argon2 (KDBX v4)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 725,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 725,
+          "exec_msec": 100.24,
+          "corespeed_mhz": 1260,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 35100,
+      "name": "sm3crypt $sm3$, SM3 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 251393,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 251393,
+          "exec_msec": 92.05,
+          "corespeed_mhz": 1380,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 36100,
+      "name": "yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 928,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 928,
+          "exec_msec": 230.56,
+          "corespeed_mhz": 1545,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 36200,
+      "name": "gost-yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 930,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 930,
+          "exec_msec": 230.24,
+          "corespeed_mhz": 1515,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 36300,
+      "name": "scryptcrypt, scrypt (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 3957,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 3957,
+          "exec_msec": 36.16,
+          "corespeed_mhz": 1185,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 40018,
+      "name": "macOS v10.8+ (PBKDF2-SHA512)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 444008,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 444008,
+          "exec_msec": 91.05,
+          "corespeed_mhz": 1305,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 40021,
+      "name": "Cisco-IOS $8$ (PBKDF2-SHA256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 64334,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 64334,
+          "exec_msec": 90.48,
+          "corespeed_mhz": 1275,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    },
+    {
+      "hash_mode": 40036,
+      "name": "Oracle T: Type (Oracle 12+)",
+      "category": "Database Server",
+      "slow_hash": true,
+      "speed": 111980,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "Tesla T4",
+          "speed": 111980,
+          "exec_msec": 90.98,
+          "corespeed_mhz": 1335,
+          "memoryspeed_mhz": 5000
+        }
+      ]
+    }
+  ]
+}
