@@ -1,0 +1,124 @@
+Wed Dec 30 15:45:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:2B:00.0 Off |                    0 |
+| N/A   21C    P8             29W /  600W |       0MiB /  97887MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+hashcat (v8.1.0) starting in backend information mode
+
+Bridge units are selected by the hash mode, so none are listed here.
+Add -m <hash mode> to list the units that mode would use.
+
+CUDA Info:
+==========
+
+CUDA.Version.: 13.5
+
+Backend Device ID #01
+  Name...........: NVIDIA RTX PRO 6000 Blackwell Server Edition
+  Processor(s)...: 188
+  Preferred.Thrd.: 32
+  Clock..........: 2430
+  Memory.Total...: 97311 MB
+  Memory.Free....: 96753 MB
+  Memory.Unified.: 0
+  Local.Memory...: 99 KB
+  Cache.Size.....: 128 MB
+  PCI.Addr.BDFe..: 0000:2b:00.0
+
+hashcat (v8.1.0) starting in benchmark mode
+
+Benchmarking always uses hand-optimized kernel code.
+You can use it in your cracking session by setting the -O option.
+Note: Using optimized kernel code limits the maximum supported password length.
+
+Initializing bridges. Please be patient...Initialized bridgesInitializing backend runtimes. Please be patient...Initialized backend runtimesInitializing backend devices. Please be patient...Initialized backend devicesCUDA API (CUDA 13.5)
+====================
+* Device #01: NVIDIA RTX PRO 6000 Blackwell Server Edition, 96753/97311 MB, 188MCU
+
+Benchmark relevant options:
+===========================
+* --backend-devices-virtmulti=1
+* --backend-devices-virthost=1
+* --optimized-kernel-enable
+
+-----------------------------------------
+* Hash-Mode 900 (MD4) [Kernel: optimized]
+-----------------------------------------
+
+Speed.#01........:   362.2 GH/s (90.53ms) @ Accel:5376 Loops:1024 Thr:32 Vec:8
+
+---------------------------------------
+* Hash-Mode 0 (MD5) [Kernel: optimized]
+---------------------------------------
+
+Speed.#01........:   217.6 GH/s (86.42ms) @ Accel:3072 Loops:1024 Thr:32 Vec:8
+
+------------------------------------------
+* Hash-Mode 100 (SHA1) [Kernel: optimized]
+------------------------------------------
+
+Speed.#01........: 75617.9 MH/s (78.02ms) @ Accel:960 Loops:1024 Thr:32 Vec:1
+
+-----------------------------------------------
+* Hash-Mode 1400 (SHA2-256) [Kernel: optimized]
+-----------------------------------------------
+
+Speed.#01........: 28361.9 MH/s (83.25ms) @ Accel:384 Loops:1024 Thr:32 Vec:4
+
+-----------------------------------------------
+* Hash-Mode 1700 (SHA2-512) [Kernel: optimized]
+-----------------------------------------------
+
+Speed.#01........:  9935.2 MH/s (89.24ms) @ Accel:144 Loops:1024 Thr:32 Vec:1
+
+------------------------------------------------
+* Hash-Mode 17400 (SHA3-256) [Kernel: optimized]
+------------------------------------------------
+
+Speed.#01........:  6842.1 MH/s (93.59ms) @ Accel:104 Loops:1024 Thr:32 Vec:2
+
+------------------------------------------------
+* Hash-Mode 17600 (SHA3-512) [Kernel: optimized]
+------------------------------------------------
+
+Speed.#01........:  6144.6 MH/s (84.17ms) @ Accel:84 Loops:1024 Thr:32 Vec:2
+
+---------------------------------------------------
+* Hash-Mode 31000 (BLAKE2s-256) [Kernel: optimized]
+---------------------------------------------------
+
+Speed.#01........: 41765.6 MH/s (91.91ms) @ Accel:312 Loops:1024 Thr:64 Vec:1
+
+-------------------------------------------------
+* Hash-Mode 600 (BLAKE2b-512) [Kernel: optimized]
+-------------------------------------------------
+
+Speed.#01........: 16604.6 MH/s (93.42ms) @ Accel:126 Loops:1024 Thr:64 Vec:1
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 11700 (GOST R 34.11-2012 (Streebog) 256-bit, big-endian) [Kernel: optimized]
+----------------------------------------------------------------------------------------
+
+Speed.#01........:   639.9 MH/s (89.37ms) @ Accel:20 Loops:119 Thr:128 Vec:1
+
+----------------------------------------------------------------------------------------
+* Hash-Mode 11800 (GOST R 34.11-2012 (Streebog) 512-bit, big-endian) [Kernel: optimized]
+----------------------------------------------------------------------------------------
+
+Started: Wed Dec 30 15:45:39 2026
+Stopped: Wed Dec 30 15:46:55 2026
