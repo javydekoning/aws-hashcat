@@ -1,16 +1,25 @@
 import { Construct } from 'constructs';
 import {
   App,
-  Fn,
+  CfnOutput,
+  Duration,
   NestedStack,
+  RemovalPolicy,
   Stack,
   StackProps,
+  Tags,
   aws_ec2 as ec2,
   aws_iam as iam,
+  aws_s3 as s3,
 } from 'aws-cdk-lib';
 
 import { readFileSync } from 'fs';
 const bootstrap: string = readFileSync('./userdata/bootstrap.sh', 'utf8');
+
+// Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023). CloudFormation resolves this
+// public SSM parameter on every deploy, so each benchmark runs on the newest release.
+const AMI_PARAMETER =
+  '/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-amazon-linux-2023/latest/ami-id';
 
 const app = new App();
 
@@ -20,7 +29,8 @@ class HashcatNetworkStack extends NestedStack {
     super(scope, 'hashcat-vpc-stack', props);
 
     this.vpc = new ec2.Vpc(this, 'TempVpc', {
-      maxAzs: 99,
+      // Every AZ of the region (Vpc defaults to 3), so the fleet can use any AZ with GPU capacity.
+      availabilityZones: this.availabilityZones,
       natGateways: 1
     });
   }
@@ -32,15 +42,18 @@ class TempHashcatStack extends Stack {
 
     const nwStack = new HashcatNetworkStack(this, {});
 
+    // The instance uploads its benchmark here and the RunBenchmark workflow commits it, so the
+    // instance needs no GitHub credentials.
+    const results = new s3.Bucket(this, 'Results', {
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      enforceSSL: true,
+      removalPolicy: RemovalPolicy.DESTROY,
+      autoDeleteObjects: true,
+      lifecycleRules: [{ expiration: Duration.days(7) }], // in case a stack is left behind
+    });
+
     const userData = ec2.UserData.forLinux();
-    userData.addCommands(bootstrap);
-    userData.addCommands(
-      `curl -X POST -H "Accept: application/vnd.github.v3+json" ` +
-      `-H "Authorization: token ${process.env.GH_TOKEN}" ` +
-      `https://api.github.com/repos/javydekoning/aws-hashcat/dispatches -d '{"event_type":"destroy"}' ` +
-      `2>&1 || true`,
-      `shutdown 0`
-    );
+    userData.addCommands(`export RESULTS_BUCKET=${results.bucketName}`, bootstrap);
 
     const role = new iam.Role(this, 'HashCatEc2Role', {
       assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com'),
@@ -48,42 +61,31 @@ class TempHashcatStack extends Stack {
     role.addManagedPolicy(
       iam.ManagedPolicy.fromAwsManagedPolicyName('AmazonSSMManagedInstanceCore')
     );
-    role.addToPolicy(
-      new iam.PolicyStatement({
-        actions: ['ssm:GetParameter'],
-        effect: iam.Effect.ALLOW,
-        resources: [
-          `arn:aws:ssm:us-east-1:${Stack.of(this).account}:parameter/gitkey`,
-        ],
-      })
-    );
+    results.grantPut(role);
 
     //g5.xlarge = 1 x A10G
     //g5.12xlarge = 4x A10G
     //g4dn.xlarge = 1 x T4
-    //p3.2xlarge = 1 x V100
     //p4d.24xlarge = 8 x A100
     //p4de.24xlarge = 8 x A100 (double mem)
     //https://aws.amazon.com/ec2/instance-types/
-    const instanceType = process.env.EC2_INSTANCE_TYPE ?? 'p4d.24xlarge';
-
-    const image = new ec2.LookupMachineImage({
-      windows: false,
-      filters: { name: ['*Deep Learning AMI GPU CUDA 11*Ubuntu*'] },
-      owners: ['amazon'],
-      name: 'AWS Deep Learning AMI GPU CUDA 11*',
-    })
+    const instanceType = process.env.EC2_INSTANCE_TYPE ?? 'g4dn.xlarge';
 
     const lt = new ec2.LaunchTemplate(this, 'lt', {
       instanceInitiatedShutdownBehavior: ec2.InstanceInitiatedShutdownBehavior.TERMINATE,
       instanceType: new ec2.InstanceType(instanceType),
       role,
-      machineImage: image,
+      machineImage: ec2.MachineImage.fromSsmParameter(AMI_PARAMETER, {
+        os: ec2.OperatingSystemType.LINUX,
+      }),
       userData,
+      requireImdsv2: true,
       securityGroup: new ec2.SecurityGroup(this, 'sg', { vpc: nwStack.vpc, allowAllOutbound: true })
     })
+    // Copied onto the instance, so the workflow can find the instance of its own run.
+    Tags.of(lt).add('hashcat-run-id', process.env.BENCHMARK_RUN_ID ?? 'manual');
 
-    new ec2.CfnEC2Fleet(this, 'fleet', {
+    const fleet = new ec2.CfnEC2Fleet(this, 'fleet', {
       targetCapacitySpecification: {
         totalTargetCapacity: 1,
         defaultTargetCapacityType: 'on-demand',
@@ -102,6 +104,10 @@ class TempHashcatStack extends Stack {
         }]
       }],
     })
+
+    // Read by the RunBenchmark workflow (cdk deploy --outputs-file).
+    new CfnOutput(this, 'FleetId', { value: fleet.attrFleetId });
+    new CfnOutput(this, 'ResultsBucket', { value: results.bucketName });
   }
 }
 new TempHashcatStack(app, 'TempHashCatStack', {

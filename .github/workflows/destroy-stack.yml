@@ -1,34 +1,67 @@
 name: DestroyCdkStack
 
+# RunBenchmark always destroys its own stack. This removes what a failed clean-up left behind:
+# run it by hand, or let the schedule catch a run whose runner was lost. Every workflow that touches
+# the stack shares one concurrency group, so a stack that exists while this runs is orphaned.
 on:
-  repository_dispatch:
-    types: [destroy]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: read
+  id-token: write # request the GitHub OIDC token that is exchanged for AWS credentials
+
+concurrency:
+  group: hashcat-stack # waits for a running benchmark instead of pulling the stack from under it
+  cancel-in-progress: false
+  queue: max # keep every pending run; the default silently cancels the one already waiting
+
+env:
+  AWS_REGION: us-east-1
+  AWS_DEFAULT_REGION: us-east-1 # read by cdk/index.ts
+  STACK_NAME: TempHashCatStack # must match cdk/index.ts
 
 jobs:
   destroy:
     runs-on: ubuntu-latest
-    environment: 'us-east-1'
+    environment: us-east-1
+    timeout-minutes: 60 # two terminate waits plus a destroy retry
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-node@v2
-      with:
-        node-version: '14'
-    - name: Install TypeScript and CDK
-      run: |
-        npm install -g typescript aws-cdk
-        npm i -D @types/node
-        npm link typescript
-    - name: Install package dependencies
-      run: |
-        cd cdk
-        npm i
-    - name: CDK Destroy
-      run: |
-        cd cdk
-        cdk destroy --force
-      env:
-        AWS_ACCESS_KEY_ID: '${{ secrets.AWS_ACCESS_KEY_ID }}'
-        AWS_SECRET_ACCESS_KEY: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
-        AWS_DEFAULT_REGION: '${{ secrets.AWS_DEFAULT_REGION }}'
-        CDK_DEFAULT_ACCOUNT: '${{ secrets.CDK_DEFAULT_ACCOUNT }}'
-        CDK_DEFAULT_REGION: '${{ secrets.AWS_DEFAULT_REGION }}'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: cdk/package-lock.json
+
+      # Installed before AWS credentials exist, so package install scripts never see them.
+      - name: Install dependencies
+        working-directory: cdk
+        run: npm ci --no-audit --no-fund
+
+      - name: Configure AWS credentials (OIDC)
+        id: aws
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Look for a benchmark stack
+        id: stack
+        run: |
+          status=$(bash .github/scripts/stack-status.sh)
+          echo "$STACK_NAME: $status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      # Scheduled runs only act on a leftover stack; a manual run also sweeps stray instances.
+      - name: Destroy stack
+        if: >-
+          always() && steps.aws.outcome == 'success' &&
+          (github.event_name == 'workflow_dispatch' || steps.stack.outputs.status != 'NONE')
+        env:
+          CDK_DEFAULT_ACCOUNT: ${{ steps.aws.outputs.aws-account-id }}
+        run: bash .github/scripts/destroy-stack.sh

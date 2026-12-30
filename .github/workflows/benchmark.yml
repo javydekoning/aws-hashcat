@@ -1,0 +1,192 @@
+name: RunBenchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      instance_type:
+        description: EC2 instance type with an x86_64 CPU and NVIDIA GPUs (e.g. g4dn.xlarge, g6e.12xlarge, p5.48xlarge)
+        type: string
+        required: true
+        default: g4dn.xlarge
+
+permissions: {} # each job asks for what it needs
+
+concurrency:
+  group: hashcat-stack # one benchmark at a time: every run uses the same CloudFormation stack
+  cancel-in-progress: false
+  queue: max # keep every pending run; the default silently cancels the one already waiting
+
+env:
+  AWS_REGION: us-east-1
+  AWS_DEFAULT_REGION: us-east-1 # read by cdk/index.ts
+  STACK_NAME: TempHashCatStack # must match cdk/index.ts
+
+jobs:
+  # Deploys the stack, waits for the instance to upload its benchmark and terminate, then always
+  # destroys the stack. Uses short-lived AWS credentials from OIDC and has no write access to the repo.
+  benchmark:
+    runs-on: ubuntu-latest
+    environment: us-east-1
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      id-token: write # request the GitHub OIDC token that is exchanged for AWS credentials
+    outputs:
+      file: ${{ steps.result.outputs.file }}
+    env:
+      EC2_INSTANCE_TYPE: ${{ inputs.instance_type }}
+      BENCHMARK_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }} # tags this run's instance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: cdk/package-lock.json
+
+      # Installed before AWS credentials exist, so package install scripts never see them.
+      - name: Install dependencies
+        working-directory: cdk
+        run: npm ci --no-audit --no-fund
+
+      - name: Configure AWS credentials (OIDC)
+        id: aws
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-duration-seconds: 14400 # outlasts the benchmark; the role allows up to 4 hours
+
+      - name: Check instance type
+        run: |
+          if ! info=$(aws ec2 describe-instance-types --instance-types "$EC2_INSTANCE_TYPE" \
+              --query 'InstanceTypes[0].[contains(ProcessorInfo.SupportedArchitectures, `x86_64`), GpuInfo.Gpus[0].Manufacturer]' \
+              --output text 2>&1); then
+            echo "::error::'$EC2_INSTANCE_TYPE' is not an instance type in $AWS_REGION: $info"
+            exit 1
+          fi
+          if [[ "$info" != $'True\tNVIDIA' ]]; then
+            echo "::error::$EC2_INSTANCE_TYPE needs an x86_64 CPU and NVIDIA GPUs (the hashcat image is amd64 only); got: $info"
+            exit 1
+          fi
+
+      # Runs are serialised by the concurrency group, so an existing stack was left behind by a run
+      # whose clean-up failed, or deployed by hand. ROLLBACK_COMPLETE holds no resources and cdk
+      # deploy replaces it.
+      - name: Check that no benchmark stack exists
+        run: |
+          status=$(bash .github/scripts/stack-status.sh)
+          if [[ "$status" != NONE && "$status" != ROLLBACK_COMPLETE ]]; then
+            echo "::error::$STACK_NAME already exists ($status). Remove it with the DestroyCdkStack workflow first."
+            exit 1
+          fi
+
+      - name: CDK deploy
+        id: deploy
+        working-directory: cdk
+        env:
+          CDK_DEFAULT_ACCOUNT: ${{ steps.aws.outputs.aws-account-id }}
+        run: |
+          npx cdk deploy --require-approval never --outputs-file outputs.json
+          jq -r --arg stack "$STACK_NAME" \
+            '.[$stack] | "fleet-id=\(.FleetId)", "bucket=\(.ResultsBucket)"' outputs.json >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the benchmark to finish
+        timeout-minutes: 180 # the instance stops itself 150 minutes after it boots
+        env:
+          FLEET_ID: ${{ steps.deploy.outputs.fleet-id }}
+        run: bash .github/scripts/wait-for-benchmark.sh "$BENCHMARK_RUN_ID" "$FLEET_ID"
+
+      - name: Download benchmark and instance log
+        if: always() && steps.deploy.outcome == 'success'
+        env:
+          BUCKET: ${{ steps.deploy.outputs.bucket }}
+        run: aws s3 cp "s3://$BUCKET/" results/ --recursive
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.deploy.outcome == 'success'
+        with:
+          name: benchmark
+          path: results/
+          overwrite: true
+
+      - name: Check benchmark
+        id: result
+        if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
+        run: |
+          shopt -s nullglob
+          files=(results/*.txt)
+          file=${files[0]##*/}
+          if ((${#files[@]} != 1)) ||
+              [[ ! "$file" =~ ^[a-z0-9.-]+\.v[0-9]+\.[0-9]+\.[0-9]+\.(cuda|opencl)\.txt$ ]] ||
+              ! grep -q '^Speed\.#' "${files[0]}" || ! grep -q '^Stopped:' "${files[0]}"; then
+            echo "::error::The instance did not produce a complete benchmark (found: ${files[*]##*/}); it needs Speed lines and hashcat's closing Stopped line."
+            echo "Last lines of the instance log (full log in the 'benchmark' artifact):"
+            tail -n 60 results/cloud-init-output.log 2>/dev/null || echo "(the instance uploaded no log)"
+            exit 1
+          fi
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      # The benchmark can take hours, so get fresh credentials for the clean-up.
+      - name: Refresh AWS credentials
+        if: always() && contains(fromJSON('["success","failure","cancelled"]'), steps.deploy.outcome)
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Destroy stack
+        if: always() && contains(fromJSON('["success","failure","cancelled"]'), steps.deploy.outcome)
+        env:
+          CDK_DEFAULT_ACCOUNT: ${{ steps.aws.outputs.aws-account-id }}
+        run: bash .github/scripts/destroy-stack.sh
+
+  # GitHub disables scheduled workflows in public repos after 60 days without activity. The
+  # scheduled DestroyCdkStack clean-up only matters after a benchmark, so every run re-enables it.
+  keep-cleanup-enabled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Enable the scheduled DestroyCdkStack workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable destroy-stack.yml --repo "$GITHUB_REPOSITORY"
+
+  # Commits the benchmark with the job's own short-lived GITHUB_TOKEN; this job has no AWS access.
+  publish:
+    needs: benchmark
+    # Also after a failed clean-up: re-running the benchmark job would pay for a new GPU run.
+    if: ${{ !cancelled() && needs.benchmark.outputs.file != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }} # branch tip: it may have moved while the benchmark ran
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: benchmark
+          path: ${{ runner.temp }}/benchmark
+
+      - name: Commit benchmark
+        env:
+          FILE: ${{ needs.benchmark.outputs.file }}
+        run: |
+          cp "$RUNNER_TEMP/benchmark/$FILE" "$FILE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$FILE"
+          if git diff --cached --quiet; then
+            echo "$FILE is unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Add benchmark $FILE"
+          git push

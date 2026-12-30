@@ -1,0 +1,114 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  IAM role that GitHub Actions in javydekoning/aws-hashcat assumes through OIDC to deploy
+  and destroy the hashcat CDK stack, replacing long-lived access keys.
+
+Parameters:
+  GitHubOrg:
+    Type: String
+    Default: javydekoning
+  GitHubRepo:
+    Type: String
+    Default: aws-hashcat
+  GitHubEnvironment:
+    Type: String
+    Default: us-east-1
+    Description: GitHub environment the workflows run in. It is part of the OIDC sub claim.
+  ExistingOidcProviderArn:
+    Type: String
+    Default: ''
+    Description: >-
+      ARN of an existing token.actions.githubusercontent.com OIDC provider. An account can hold
+      only one provider per URL, so fill this in if one already exists. Leave empty to create it.
+  CdkQualifier:
+    Type: String
+    Default: hnb659fds
+    Description: Qualifier the account was CDK-bootstrapped with (hnb659fds unless customised).
+  BenchmarkStackName:
+    Type: String
+    Default: TempHashCatStack
+    Description: Name of the CDK stack that cdk/index.ts deploys.
+  ResultsBucketPattern:
+    Type: String
+    Default: temphashcatstack-results*
+    Description: >-
+      Name pattern of the stack's results bucket. CloudFormation names it
+      <lowercase stack name>-<logical id>-<random>, and the CDK logical id starts with "Results".
+
+Conditions:
+  CreateOidcProvider: !Equals [!Ref ExistingOidcProviderArn, '']
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateOidcProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  GitHubActionsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'github-actions-${GitHubRepo}'
+      Description: !Sub 'Assumed by GitHub Actions in ${GitHubOrg}/${GitHubRepo}, environment ${GitHubEnvironment}'
+      MaxSessionDuration: 14400 # RunBenchmark holds one session for the whole benchmark
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [CreateOidcProvider, !Ref GitHubOidcProvider, !Ref ExistingOidcProviderArn]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                'token.actions.githubusercontent.com:aud': sts.amazonaws.com
+                # Jobs that use a GitHub environment get an environment-scoped subject.
+                'token.actions.githubusercontent.com:sub': !Sub 'repo:${GitHubOrg}/${GitHubRepo}:environment:${GitHubEnvironment}'
+      Policies:
+        - PolicyName: hashcat-benchmark
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # The CDK CLI does all real work through the bootstrap roles (lookup, file
+              # publishing, deploy), so this role only needs to be able to assume them.
+              - Sid: AssumeCdkBootstrapRoles
+                Effect: Allow
+                Action: sts:AssumeRole
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-${CdkQualifier}-*'
+              # RunBenchmark refuses to deploy while a stack of an earlier run still exists.
+              - Sid: CheckForLeftoverStack
+                Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Sub 'arn:${AWS::Partition}:cloudformation:*:${AWS::AccountId}:stack/${BenchmarkStackName}/*'
+              # Validate the requested instance type and wait for the benchmark instance to finish.
+              # These describe calls do not support resource-level permissions.
+              - Sid: WatchBenchmarkInstance
+                Effect: Allow
+                Action:
+                  - ec2:DescribeInstanceTypes
+                  - ec2:DescribeInstances
+                  - ec2:DescribeFleets
+                Resource: '*'
+              # Clean-up of cancelled or timed-out runs, limited to instances tagged by cdk/index.ts.
+              - Sid: TerminateBenchmarkInstance
+                Effect: Allow
+                Action: ec2:TerminateInstances
+                Resource: !Sub 'arn:${AWS::Partition}:ec2:*:${AWS::AccountId}:instance/*'
+                Condition:
+                  'Null':
+                    'aws:ResourceTag/hashcat-run-id': 'false'
+              # Fetch the benchmark and the instance log the instance uploaded.
+              - Sid: ListBenchmarkResults
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ResultsBucketPattern}'
+              - Sid: ReadBenchmarkResults
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ResultsBucketPattern}/*'
+
+Outputs:
+  RoleArn:
+    Description: Set this as the AWS_ROLE_ARN variable on the GitHub environment.
+    Value: !GetAtt GitHubActionsRole.Arn

@@ -1,24 +1,91 @@
 # aws-hashcat
 
-Hashcat benchmarks on AWS instances. Files are in the format of `${INSTANCETYPE}.${HASHCATVERSION}`.
+Hashcat benchmarks on AWS instances. Files are named `${INSTANCE_TYPE}.v${MAJOR}.${MINOR}.${PATCH}.${RUNTIME}.txt`, where the runtime is `cuda` or `opencl`, for example `g4dn.12xlarge.v6.2.3.cuda.txt`.
+
+Dev-build suffixes such as `-591-g4734d112b` are stripped from the hashcat version. If you rerun the same instance type on the same version, the new run overwrites the file, and earlier runs stay in git history.
 
 Benchmarks are run using:
 
-* Hashcat compiled from source
-* [AWS Deep Learning AMI GPU CUDA 11.5 (or later) ](https://aws.amazon.com/releasenotes/aws-deep-learning-ami-gpu-cuda-11-5-ubuntu-20-04/)
-* In NVDIA-DOCKER
+* Hashcat compiled from source, in the `ghcr.io/javydekoning/hashcat:cuda` Docker image (amd64 only)
+* The latest [Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023)](https://docs.aws.amazon.com/dlami/latest/devguide/what-is-dlami.html), looked up on every deploy through the public SSM parameter `/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-amazon-linux-2023/latest/ami-id`
+
+That AMI supports the G4dn, G5, G6, Gr6, G6e, G7e, P4d, P4de, P5, P5e, P5en, P6-B200 and P6-B300 families, but not P3.
 
 ## Instructions
 
-Benchmarks in this repo are automatically run once a month. If you want to do this on your own, refer to the [userdata script](https://github.com/javydekoning/aws-hashcat/blob/master/cdk/userdata/bootstrap.sh)
+Benchmarks are started manually from the **RunBenchmark** workflow. Open *Actions → RunBenchmark → Run workflow* and enter an EC2 instance type with an x86_64 CPU and NVIDIA GPUs, or run it from the CLI:
 
-## Docker file
+```bash
+gh workflow run benchmark.yml -f instance_type=g6e.12xlarge
+```
 
-The docker files used can be found in this repository:
+A run does the following:
 
-[![Docker Hub](http://dockeri.co/image/javydekoning/hashcat)](https://hub.docker.com/r/javydekoning/hashcat/)
+1. Checks the instance type with EC2, then deploys a temporary CDK stack: a VPC, an S3 bucket and an EC2 Fleet that launches one instance.
+2. The instance runs the [userdata script](cdk/userdata/bootstrap.sh). It uploads the benchmark and its own log to the bucket, then terminates itself, at the latest 150 minutes after it boots.
+3. The workflow waits for the instance to terminate, downloads both files as the `benchmark` artifact, and always destroys the stack, also when the run fails or is cancelled.
+4. A separate job commits the benchmark to the branch the workflow ran on. It only does this if the file is complete, meaning it has hashcat's `Speed` and `Stopped` lines.
 
-Use tag `:cuda` for CUDA.
+The instance has no GitHub credentials. Its role may only write to the results bucket, and the commit is made with the workflow's own `GITHUB_TOKEN`. When a run fails, the end of the instance log is printed in the job output, and the full log is in the artifact.
 
-[![](https://images.microbadger.com/badges/version/javydekoning/hashcat.svg)](https://microbadger.com/images/javydekoning/hashcat "Get your own version badge on microbadger.com")
-[![](https://images.microbadger.com/badges/image/javydekoning/hashcat.svg)](https://microbadger.com/images/javydekoning/hashcat "Get your own image badge on microbadger.com")
+One benchmark runs at a time; further runs queue. **RunBenchmark** refuses to start while a stack from an earlier run is left behind. **DestroyCdkStack** removes such a stack: it runs every 6 hours and can also be started by hand. GitHub switches off schedules in public repositories after 60 days without activity, so every **RunBenchmark** run switches the schedule back on.
+
+All workflows that use AWS run in the `us-east-1` GitHub environment, which only allows the `master` and `ci` branches. They need to be merged to `master` before they can be started. Pull requests are checked by the **CI** workflow, which synthesizes the stack offline and lints the shell scripts.
+
+### AWS authentication (OIDC)
+
+The workflows get short-lived AWS credentials through GitHub OIDC, so no access keys are stored in GitHub. One-time setup:
+
+1. Check whether the AWS account already has a GitHub OIDC provider:
+
+   ```bash
+   aws iam list-open-id-connect-providers
+   ```
+
+2. Deploy [`setup/github-oidc.yml`](setup/github-oidc.yml). After changing the template, run the same command again to update the stack. It creates the OIDC provider (unless you pass an existing one) and a role that only this repo's `us-east-1` environment can assume. The role can:
+
+   * assume the CDK bootstrap roles
+   * look up the benchmark stack, instance types and benchmark instances
+   * terminate instances tagged `hashcat-run-id`
+   * read the results bucket
+
+   It has nothing else. The account must be CDK-bootstrapped in `us-east-1` with bootstrap version 8 or later, which added the lookup role. Check with `aws ssm get-parameter --region us-east-1 --name /cdk-bootstrap/hnb659fds/version`, and re-run `cdk bootstrap` if it is older.
+
+   ```bash
+   aws cloudformation deploy \
+     --region us-east-1 \
+     --stack-name github-oidc-aws-hashcat \
+     --template-file setup/github-oidc.yml \
+     --capabilities CAPABILITY_NAMED_IAM
+   # If step 1 listed a token.actions.githubusercontent.com provider, append:
+   #   --parameter-overrides ExistingOidcProviderArn=<that ARN>
+   ```
+
+3. Store the role ARN as a variable (not a secret) on the `us-east-1` GitHub environment:
+
+   ```bash
+   ROLE_ARN=$(aws cloudformation describe-stacks --region us-east-1 \
+     --stack-name github-oidc-aws-hashcat \
+     --query "Stacks[0].Outputs[?OutputKey=='RoleArn'].OutputValue" --output text)
+   gh variable set AWS_ROLE_ARN --env us-east-1 --body "$ROLE_ARN"
+   ```
+
+4. After a successful run, remove the old static credentials. None of them are used any more.
+
+   ```bash
+   for s in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_DEFAULT_REGION CDK_DEFAULT_ACCOUNT; do
+     gh secret delete "$s" --env us-east-1
+   done
+   gh secret delete GH_TOKEN                                     # then revoke the PAT on GitHub
+   aws ssm delete-parameter --region us-east-1 --name gitkey     # then remove that SSH key from GitHub
+   ```
+
+   Also deactivate and delete the old IAM user's access keys in AWS.
+
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com/) keeps GitHub Actions (pinned to commit SHAs) and the CDK app dependencies in `cdk/package.json` and its lockfile up to date. The CDK CLI (`aws-cdk`), `aws-cdk-lib` and `constructs` are updated together in one PR, and every PR is checked by the **CI** workflow. Configuration lives in [`renovate.json`](renovate.json). It only takes effect once the [Renovate GitHub app](https://github.com/apps/renovate) is installed on this repository.
+
+## Docker image
+
+The benchmarks run in `ghcr.io/javydekoning/hashcat:cuda`, built from [javydekoning/docker-hashcat-cuda](https://github.com/javydekoning/docker-hashcat-cuda).

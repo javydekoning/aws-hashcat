@@ -1,0 +1,43 @@
+name: CI
+
+# Checks pull requests (including Renovate's) without AWS credentials, so a broken dependency
+# update shows up here instead of in a paid benchmark run.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: cdk/package-lock.json
+
+      - name: Install dependencies
+        working-directory: cdk
+        run: npm ci --no-audit --no-fund
+
+      # Runs the CDK app directly rather than through the CLI: context lookups (availability zones)
+      # then fall back to dummy values instead of needing AWS credentials.
+      - name: Synthesize stack (offline)
+        working-directory: cdk
+        env:
+          CDK_OUTDIR: cdk.out
+          CDK_DEFAULT_ACCOUNT: '123456789012'
+          AWS_DEFAULT_REGION: us-east-1
+          EC2_INSTANCE_TYPE: g4dn.xlarge
+        run: npx ts-node --prefer-ts-exts index.ts && test -s cdk.out/TempHashCatStack.template.json
+
+      - name: Lint shell scripts
+        run: shellcheck cdk/userdata/bootstrap.sh .github/scripts/*.sh

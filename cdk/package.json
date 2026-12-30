@@ -1,26 +1,19 @@
 {
-  "name": "cdk",
+  "name": "aws-hashcat-cdk",
   "version": "0.1.0",
-  "bin": {
-    "cdk": "bin/cdk.js"
-  },
+  "private": true,
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
-    "test": "jest",
+    "build": "tsc --noEmit",
     "cdk": "cdk"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.280.0",
+    "constructs": "^10.8.1"
   },
   "devDependencies": {
     "@types/node": "20.3.1",
-    "aws-cdk-lib": "^2.84.0",
-    "constructs": "^10.2.52",
-    "typescript": "~5.1.3",
-    "ts-node": "^10.9.1"
-  },
-  "dependencies": {
-    "aws-cdk-lib": "^2.84.0",
-    "@aws-cdk/aws-codestar-alpha": "2.84.0-alpha.0",
-    "constructs": "^10.2.52",
-    "source-map-support": "^0.5.21"
+    "aws-cdk": "^2.1153.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.1.6"
   }
 }
