@@ -1,0 +1,1964 @@
+{
+  "schema_version": 1,
+  "instance_type": "g7e.2xlarge",
+  "runtime": "cuda",
+  "hashcat": {
+    "version": "v8.1.0",
+    "version_full": "v8.1.0",
+    "image": "ghcr.io/javydekoning/hashcat@sha256:237e1f90c8014b3501438bed851828882cef245a47618d9f3be64c3b997252f8"
+  },
+  "host": {
+    "region": "us-east-1",
+    "availability_zone": "us-east-1c",
+    "ami_id": "ami-033deb77b8b2e7c35",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "driver_version": "620.70.10",
+        "memory_total_mib": 97887,
+        "power_limit_w": 600.0,
+        "pci_bus_id": "00000000:2B:00.0"
+      }
+    ]
+  },
+  "run": {
+    "started_at": "2026-12-31T07:49:27Z",
+    "finished_at": "2026-12-31T08:07:50Z",
+    "github_run_id": "52921519110",
+    "hash_mode_count": 106,
+    "default_hash_mode_count": 107,
+    "skipped_hash_modes": [
+      35400
+    ]
+  },
+  "backend_info": {
+    "CUDAInfo": {
+      "Version": "13.5",
+      "BackendDevices": [
+        {
+          "DeviceID": "01",
+          "Name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "Processors": "188",
+          "PreferredThreadSize": "32",
+          "Clock": "2430",
+          "MemoryTotal": "97311 MB",
+          "MemoryFree": "96753 MB",
+          "MemoryUnified": "0",
+          "LocalMemory": "99 MB",
+          "PCIAddrBDFe": "0000:2b:00.0"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "hash_mode": 0,
+      "name": "MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 222763514216,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 222763514216,
+          "exec_msec": 85.92,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 20,
+      "name": "md5($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 134419399104,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 134419399104,
+          "exec_msec": 92.36,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 100,
+      "name": "SHA1",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 75825746387,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 75825746387,
+          "exec_msec": 77.96,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 120,
+      "name": "sha1($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 56199214619,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 56199214619,
+          "exec_msec": 94.68,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 300,
+      "name": "MySQL4.1/MySQL5",
+      "category": "Database Server",
+      "slow_hash": false,
+      "speed": 32987716884,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 32987716884,
+          "exec_msec": 92.6,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 400,
+      "name": "phpass",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 70032013,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 70032013,
+          "exec_msec": 81.99,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 500,
+      "name": "md5crypt, MD5 (Unix), Cisco-IOS $1$ (MD5)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 118280442,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 118280442,
+          "exec_msec": 48.25,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 600,
+      "name": "BLAKE2b-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 16619546006,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 16619546006,
+          "exec_msec": 93.33,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 900,
+      "name": "MD4",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 387104818912,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 387104818912,
+          "exec_msec": 90.54,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1000,
+      "name": "NTLM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 442080073983,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 442080073983,
+          "exec_msec": 73.4,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1100,
+      "name": "Domain Cached Credentials (DCC), MS Cache",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 107968196953,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 107968196953,
+          "exec_msec": 55.85,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1400,
+      "name": "SHA2-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 28500183815,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 28500183815,
+          "exec_msec": 82.99,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1420,
+      "name": "sha256($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 25029262744,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 25029262744,
+          "exec_msec": 94.48,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1500,
+      "name": "descrypt, DES (Unix), Traditional DES",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 8161950367,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 8161950367,
+          "exec_msec": 84.46,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1600,
+      "name": "Apache $apr1$ MD5, md5apr1, MD5 (APR)",
+      "category": "Network Server",
+      "slow_hash": true,
+      "speed": 108790519,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 108790519,
+          "exec_msec": 52.12,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1700,
+      "name": "SHA2-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 9951138561,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 9951138561,
+          "exec_msec": 89.14,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1720,
+      "name": "sha512($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 9551143970,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 9551143970,
+          "exec_msec": 92.83,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 1800,
+      "name": "sha512crypt $6$, SHA512 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1597273,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1597273,
+          "exec_msec": 79.72,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 2100,
+      "name": "Domain Cached Credentials 2 (DCC2), MS Cache 2",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 3030055,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 3030055,
+          "exec_msec": 94.93,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 2811,
+      "name": "MyBB 1.2+, IPB2+ (Invision Power Board)",
+      "category": "Forums, CMS, E-Commerce",
+      "slow_hash": false,
+      "speed": 48791096222,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 48791096222,
+          "exec_msec": 90.88,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 3000,
+      "name": "LM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 238885695106,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 238885695106,
+          "exec_msec": 52.57,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 3200,
+      "name": "bcrypt $2*$, Blowfish (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 257072,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 257072,
+          "exec_msec": 85.7,
+          "corespeed_mhz": 2287,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 5100,
+      "name": "Half MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 144743814285,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 144743814285,
+          "exec_msec": 65.34,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 5500,
+      "name": "NetNTLMv1 / NetNTLMv1+ESS",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 217786791777,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 217786791777,
+          "exec_msec": 54.99,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 5600,
+      "name": "NetNTLMv2",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 16721600398,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 16721600398,
+          "exec_msec": 90.8,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 5700,
+      "name": "Cisco-IOS type 4 (SHA256)",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 27890845245,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 27890845245,
+          "exec_msec": 95.41,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 6800,
+      "name": "LastPass + LastPass sniffed",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 117094,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 117094,
+          "exec_msec": 87.86,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 7400,
+      "name": "sha256crypt $5$, SHA256 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 2753645,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 2753645,
+          "exec_msec": 82.94,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 8300,
+      "name": "DNSSEC (NSEC3)",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 27466260055,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 27466260055,
+          "exec_msec": 91.48,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 8900,
+      "name": "scrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 54566,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 54566,
+          "exec_msec": 28.52,
+          "corespeed_mhz": 2340,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 9300,
+      "name": "Cisco-IOS $9$ (scrypt)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 390049,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 390049,
+          "exec_msec": 8.75,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 9400,
+      "name": "MS Office 2007",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 1207585,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1207585,
+          "exec_msec": 94.95,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 9500,
+      "name": "MS Office 2010",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 604051,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 604051,
+          "exec_msec": 94.92,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 9600,
+      "name": "MS Office 2013",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 85380,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 85380,
+          "exec_msec": 91.94,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 9700,
+      "name": "MS Office <= 2003 $0/$1, MD5 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 4055586236,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4055586236,
+          "exec_msec": 81.75,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 9800,
+      "name": "MS Office <= 2003 $3/$4, SHA1 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 4384424270,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4384424270,
+          "exec_msec": 90.72,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 10400,
+      "name": "PDF 1.1 - 1.3 (Acrobat 2 - 4)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 4904445217,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4904445217,
+          "exec_msec": 82.86,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 10500,
+      "name": "PDF 1.4 - 1.6 (Acrobat 5 - 8)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 275172391,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 275172391,
+          "exec_msec": 19.04,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 10510,
+      "name": "PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 217958069,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 217958069,
+          "exec_msec": 24.85,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 10600,
+      "name": "PDF 1.7 Level 3 (Acrobat 9)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 27894885836,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 27894885836,
+          "exec_msec": 95.38,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 10700,
+      "name": "PDF 1.7 Level 8 (Acrobat 10 - 11)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 744610,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 744610,
+          "exec_msec": 86.09,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 10820,
+      "name": "sha384($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 8827168252,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 8827168252,
+          "exec_msec": 83.7,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 11300,
+      "name": "Bitcoin/Litecoin wallet.dat",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 43011,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 43011,
+          "exec_msec": 91.23,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 11500,
+      "name": "CRC32",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 50118745729,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 50118745729,
+          "exec_msec": 53.07,
+          "corespeed_mhz": 2295,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 11600,
+      "name": "7-Zip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 3823827,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 3823827,
+          "exec_msec": 93.3,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 11700,
+      "name": "GOST R 34.11-2012 (Streebog) 256-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 641569368,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 641569368,
+          "exec_msec": 92.98,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 11800,
+      "name": "GOST R 34.11-2012 (Streebog) 512-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 641411389,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 641411389,
+          "exec_msec": 92.29,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 12200,
+      "name": "eCryptfs",
+      "category": "File-Based Encryption (FBE)",
+      "slow_hash": true,
+      "speed": 131513,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 131513,
+          "exec_msec": 91.35,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 12500,
+      "name": "RAR3-hp",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 585672,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 585672,
+          "exec_msec": 96.95,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 13000,
+      "name": "RAR5",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 350151,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 350151,
+          "exec_msec": 82.98,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 13100,
+      "name": "Kerberos 5, etype 23, TGS-REP",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 5116807840,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 5116807840,
+          "exec_msec": 92.66,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 13400,
+      "name": "KeePass (KDBX v2/v3)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 398118,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 398118,
+          "exec_msec": 88.32,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 13600,
+      "name": "WinZip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 28913160,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 28913160,
+          "exec_msec": 95.43,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 14000,
+      "name": "DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 232042416020,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 232042416020,
+          "exec_msec": 27.12,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 14100,
+      "name": "3DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 27605198437,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 27605198437,
+          "exec_msec": 92.81,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 15300,
+      "name": "DPAPI masterkey file v1 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 629223,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 629223,
+          "exec_msec": 85.72,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 15600,
+      "name": "Ethereum Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 11325609,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 11325609,
+          "exec_msec": 87.94,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 15700,
+      "name": "Ethereum Wallet, SCRYPT",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 462,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 462,
+          "exec_msec": 74.69,
+          "corespeed_mhz": 2295,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 15900,
+      "name": "DPAPI masterkey file v2 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 328081,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 328081,
+          "exec_msec": 84.13,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 16300,
+      "name": "Ethereum Pre-Sale Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 5793664,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 5793664,
+          "exec_msec": 85.9,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 16600,
+      "name": "Electrum Wallet (Salt-Type 1-3)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 8355070767,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 8355070767,
+          "exec_msec": 93.06,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 16700,
+      "name": "FileVault 2",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 586604,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 586604,
+          "exec_msec": 85.89,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 17010,
+      "name": "GPG (AES-128/AES-256 (SHA-1($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 43657933,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 43657933,
+          "exec_msec": 59.27,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 17030,
+      "name": "GPG (AES-128/AES-256 (SHA-256($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 19269809,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 19269809,
+          "exec_msec": 92.29,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 17200,
+      "name": "PKZIP (Compressed)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 20410313223,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 20410313223,
+          "exec_msec": 43.26,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 17220,
+      "name": "PKZIP (Compressed Multi-File)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 37718389663,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 37718389663,
+          "exec_msec": 62.69,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 17400,
+      "name": "SHA3-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 6845275473,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 6845275473,
+          "exec_msec": 93.55,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 17600,
+      "name": "SHA3-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 6146189798,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 6146189798,
+          "exec_msec": 84.15,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 18100,
+      "name": "TOTP (HMAC-SHA1)",
+      "category": "One-Time Password",
+      "slow_hash": false,
+      "speed": 9729809063,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 9729809063,
+          "exec_msec": 91.12,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 18300,
+      "name": "Apple File System (APFS)",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 574234,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 574234,
+          "exec_msec": 83.53,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 18700,
+      "name": "Java Object hashCode()",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 2132979374260,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 2132979374260,
+          "exec_msec": 39.03,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 20500,
+      "name": "PKZIP Master Key",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 651965841813,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 651965841813,
+          "exec_msec": 76.17,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 21700,
+      "name": "Electrum Wallet (Salt-Type 4)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 4135446,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4135446,
+          "exec_msec": 92.59,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 21800,
+      "name": "Electrum Wallet (Salt-Type 5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 4139905,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4139905,
+          "exec_msec": 86.7,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 22000,
+      "name": "WPA-PBKDF2-PMKID+EAPOL",
+      "category": "Network Protocol",
+      "slow_hash": true,
+      "speed": 3695257,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 3695257,
+          "exec_msec": 87.67,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 22100,
+      "name": "BitLocker",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 12971,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 12971,
+          "exec_msec": 81.38,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 22500,
+      "name": "MultiBit Classic .key (MD5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 13015556393,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 13015556393,
+          "exec_msec": 90.81,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 22700,
+      "name": "MultiBit HD (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 57608,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 57608,
+          "exec_msec": 17.07,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 22921,
+      "name": "RSA/DSA/EC/OpenSSH Private Keys ($6$)",
+      "category": "Private Key",
+      "slow_hash": false,
+      "speed": 19923257633,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 19923257633,
+          "exec_msec": 89.02,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 23100,
+      "name": "Apple Keychain",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 15072214,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 15072214,
+          "exec_msec": 94.49,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 23400,
+      "name": "Bitwarden",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 117209,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 117209,
+          "exec_msec": 87.8,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 23800,
+      "name": "RAR3-p (Compressed)",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 502122,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 502122,
+          "exec_msec": 54.06,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 25500,
+      "name": "Stargazer Stellar Wallet XLM",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 2860345,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 2860345,
+          "exec_msec": 87.99,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 26100,
+      "name": "Mozilla key4.db",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 1171349,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1171349,
+          "exec_msec": 85.92,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 26401,
+      "name": "AES-128-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 26787738694,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 26787738694,
+          "exec_msec": 99.32,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 26403,
+      "name": "AES-256-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 18905897496,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 18905897496,
+          "exec_msec": 93.81,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 26610,
+      "name": "MetaMask Wallet (short hash, plaintext check)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1150664,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1150664,
+          "exec_msec": 83.56,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 27700,
+      "name": "MultiBit Classic .wallet (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 57627,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 57627,
+          "exec_msec": 17.07,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 28100,
+      "name": "Windows Hello PIN/Password",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1144196,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1144196,
+          "exec_msec": 83.57,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 29341,
+      "name": "TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 4808128,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4808128,
+          "exec_msec": 87.5,
+          "corespeed_mhz": 2392,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 29421,
+      "name": "VeraCrypt SHA512 + XTS 512 bit",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 7322,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 7322,
+          "exec_msec": 17.47,
+          "corespeed_mhz": 2385,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 29511,
+      "name": "LUKS v1 SHA-1 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 202857,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 202857,
+          "exec_msec": 95.59,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 31000,
+      "name": "BLAKE2s-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 41860709487,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 41860709487,
+          "exec_msec": 91.8,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 31100,
+      "name": "ShangMi 3 (SM3)",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 27766402093,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 27766402093,
+          "exec_msec": 93.16,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 31900,
+      "name": "MetaMask Mobile Wallet",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 850520,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 850520,
+          "exec_msec": 84.75,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 33700,
+      "name": "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1150356,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1150356,
+          "exec_msec": 83.56,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 34000,
+      "name": "Argon2",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 2706,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 2706,
+          "exec_msec": 126.0,
+          "corespeed_mhz": 2377,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 34100,
+      "name": "LUKS v2 argon2 + SHA-256 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 68,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 68,
+          "exec_msec": 83.07,
+          "corespeed_mhz": 2295,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 34300,
+      "name": "KeePass Argon2 (KDBX v4)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 4415,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4415,
+          "exec_msec": 115.73,
+          "corespeed_mhz": 2287,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 35100,
+      "name": "sm3crypt $sm3$, SM3 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 2631735,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 2631735,
+          "exec_msec": 81.41,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 36100,
+      "name": "yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 6728,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 6728,
+          "exec_msec": 35.2,
+          "corespeed_mhz": 2287,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 36200,
+      "name": "gost-yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 6722,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 6722,
+          "exec_msec": 35.22,
+          "corespeed_mhz": 2287,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 36300,
+      "name": "scryptcrypt, scrypt (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 54552,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 54552,
+          "exec_msec": 28.51,
+          "corespeed_mhz": 2332,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 40018,
+      "name": "macOS v10.8+ (PBKDF2-SHA512)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 4113139,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 4113139,
+          "exec_msec": 86.99,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 40021,
+      "name": "Cisco-IOS $8$ (PBKDF2-SHA256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 572850,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 572850,
+          "exec_msec": 87.87,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    },
+    {
+      "hash_mode": 40036,
+      "name": "Oracle T: Type (Oracle 12+)",
+      "category": "Database Server",
+      "slow_hash": true,
+      "speed": 1033167,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "speed": 1033167,
+          "exec_msec": 87.09,
+          "corespeed_mhz": 2422,
+          "memoryspeed_mhz": 12481
+        }
+      ]
+    }
+  ]
+}
