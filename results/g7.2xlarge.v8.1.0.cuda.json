@@ -1,0 +1,1964 @@
+{
+  "schema_version": 1,
+  "instance_type": "g7.2xlarge",
+  "runtime": "cuda",
+  "hashcat": {
+    "version": "v8.1.0",
+    "version_full": "v8.1.0",
+    "image": "ghcr.io/javydekoning/hashcat@sha256:237e1f90c8014b3501438bed851828882cef245a47618d9f3be64c3b997252f8"
+  },
+  "host": {
+    "region": "us-east-1",
+    "availability_zone": "us-east-1b",
+    "ami_id": "ami-033deb77b8b2e7c35",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+        "driver_version": "620.70.10",
+        "memory_total_mib": 32623,
+        "power_limit_w": 165.0,
+        "pci_bus_id": "00000000:2F:00.0"
+      }
+    ]
+  },
+  "run": {
+    "started_at": "2026-12-31T07:15:52Z",
+    "finished_at": "2026-12-31T07:34:34Z",
+    "github_run_id": "52921514990",
+    "hash_mode_count": 106,
+    "default_hash_mode_count": 107,
+    "skipped_hash_modes": [
+      35400
+    ]
+  },
+  "backend_info": {
+    "CUDAInfo": {
+      "Version": "13.5",
+      "BackendDevices": [
+        {
+          "DeviceID": "01",
+          "Name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "Processors": "82",
+          "PreferredThreadSize": "32",
+          "Clock": "2415",
+          "MemoryTotal": "32189 MB",
+          "MemoryFree": "31927 MB",
+          "MemoryUnified": "0",
+          "LocalMemory": "99 MB",
+          "PCIAddrBDFe": "0000:2f:00.0"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "hash_mode": 0,
+      "name": "MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 91769535580,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 91769535580,
+          "exec_msec": 93.64,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 20,
+      "name": "md5($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 49118761360,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 49118761360,
+          "exec_msec": 82.63,
+          "corespeed_mhz": 2115,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 100,
+      "name": "SHA1",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 30576966685,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 30576966685,
+          "exec_msec": 84.27,
+          "corespeed_mhz": 2242,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 120,
+      "name": "sha1($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 21856741778,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 21856741778,
+          "exec_msec": 92.84,
+          "corespeed_mhz": 2160,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 300,
+      "name": "MySQL4.1/MySQL5",
+      "category": "Database Server",
+      "slow_hash": false,
+      "speed": 13014367184,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 13014367184,
+          "exec_msec": 95.71,
+          "corespeed_mhz": 2197,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 400,
+      "name": "phpass",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 28498379,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 28498379,
+          "exec_msec": 68.55,
+          "corespeed_mhz": 2242,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 500,
+      "name": "md5crypt, MD5 (Unix), Cisco-IOS $1$ (MD5)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 46549402,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 46549402,
+          "exec_msec": 82.58,
+          "corespeed_mhz": 2160,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 600,
+      "name": "BLAKE2b-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 6662646892,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 6662646892,
+          "exec_msec": 87.06,
+          "corespeed_mhz": 2235,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 900,
+      "name": "MD4",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 152858681547,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 152858681547,
+          "exec_msec": 94.41,
+          "corespeed_mhz": 2280,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1000,
+      "name": "NTLM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 174463325128,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 174463325128,
+          "exec_msec": 96.51,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1100,
+      "name": "Domain Cached Credentials (DCC), MS Cache",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 43087611401,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 43087611401,
+          "exec_msec": 93.65,
+          "corespeed_mhz": 2250,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1400,
+      "name": "SHA2-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 12027166481,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 12027166481,
+          "exec_msec": 88.42,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1420,
+      "name": "sha256($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 10070397387,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 10070397387,
+          "exec_msec": 95.98,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1500,
+      "name": "descrypt, DES (Unix), Traditional DES",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 3088081429,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 3088081429,
+          "exec_msec": 83.47,
+          "corespeed_mhz": 2107,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1600,
+      "name": "Apache $apr1$ MD5, md5apr1, MD5 (APR)",
+      "category": "Network Server",
+      "slow_hash": true,
+      "speed": 41738642,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 41738642,
+          "exec_msec": 91.47,
+          "corespeed_mhz": 2115,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1700,
+      "name": "SHA2-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 4028828976,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 4028828976,
+          "exec_msec": 95.96,
+          "corespeed_mhz": 2257,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1720,
+      "name": "sha512($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 3718757386,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 3718757386,
+          "exec_msec": 86.64,
+          "corespeed_mhz": 2175,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 1800,
+      "name": "sha512crypt $6$, SHA512 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 577539,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 577539,
+          "exec_msec": 82.28,
+          "corespeed_mhz": 2010,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 2100,
+      "name": "Domain Cached Credentials 2 (DCC2), MS Cache 2",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1176820,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1176820,
+          "exec_msec": 101.36,
+          "corespeed_mhz": 2160,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 2811,
+      "name": "MyBB 1.2+, IPB2+ (Invision Power Board)",
+      "category": "Forums, CMS, E-Commerce",
+      "slow_hash": false,
+      "speed": 18507407349,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 18507407349,
+          "exec_msec": 90.5,
+          "corespeed_mhz": 2107,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 3000,
+      "name": "LM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 102495659341,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 102495659341,
+          "exec_msec": 54.21,
+          "corespeed_mhz": 2340,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 3200,
+      "name": "bcrypt $2*$, Blowfish (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 117601,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 117601,
+          "exec_msec": 81.65,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 5100,
+      "name": "Half MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 60061468625,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 60061468625,
+          "exec_msec": 68.82,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 5500,
+      "name": "NetNTLMv1 / NetNTLMv1+ESS",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 93241535017,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 93241535017,
+          "exec_msec": 88.64,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 5600,
+      "name": "NetNTLMv2",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 6517893971,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 6517893971,
+          "exec_msec": 87.08,
+          "corespeed_mhz": 2175,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 5700,
+      "name": "Cisco-IOS type 4 (SHA256)",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 11710065473,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 11710065473,
+          "exec_msec": 91.01,
+          "corespeed_mhz": 2325,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 6800,
+      "name": "LastPass + LastPass sniffed",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 49176,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 49176,
+          "exec_msec": 91.35,
+          "corespeed_mhz": 2332,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 7400,
+      "name": "sha256crypt $5$, SHA256 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1145052,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1145052,
+          "exec_msec": 86.77,
+          "corespeed_mhz": 2325,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 8300,
+      "name": "DNSSEC (NSEC3)",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 10885400278,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 10885400278,
+          "exec_msec": 94.71,
+          "corespeed_mhz": 2212,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 8900,
+      "name": "scrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 18749,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 18749,
+          "exec_msec": 37.74,
+          "corespeed_mhz": 1725,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 9300,
+      "name": "Cisco-IOS $9$ (scrypt)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 192597,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 192597,
+          "exec_msec": 8.25,
+          "corespeed_mhz": 1747,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 9400,
+      "name": "MS Office 2007",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 495522,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 495522,
+          "exec_msec": 81.56,
+          "corespeed_mhz": 2272,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 9500,
+      "name": "MS Office 2010",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 246576,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 246576,
+          "exec_msec": 81.99,
+          "corespeed_mhz": 2265,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 9600,
+      "name": "MS Office 2013",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 34418,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 34418,
+          "exec_msec": 99.53,
+          "corespeed_mhz": 2242,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 9700,
+      "name": "MS Office <= 2003 $0/$1, MD5 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 1758784433,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1758784433,
+          "exec_msec": 82.23,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 9800,
+      "name": "MS Office <= 2003 $3/$4, SHA1 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 1892234405,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1892234405,
+          "exec_msec": 91.71,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 10400,
+      "name": "PDF 1.1 - 1.3 (Acrobat 2 - 4)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 2115588981,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 2115588981,
+          "exec_msec": 83.79,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 10500,
+      "name": "PDF 1.4 - 1.6 (Acrobat 5 - 8)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 113149151,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 113149151,
+          "exec_msec": 21.03,
+          "corespeed_mhz": 2212,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 10510,
+      "name": "PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 96086132,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 96086132,
+          "exec_msec": 25.09,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 10600,
+      "name": "PDF 1.7 Level 3 (Acrobat 9)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 11854523227,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 11854523227,
+          "exec_msec": 90.04,
+          "corespeed_mhz": 2355,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 10700,
+      "name": "PDF 1.7 Level 8 (Acrobat 10 - 11)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 319177,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 319177,
+          "exec_msec": 93.81,
+          "corespeed_mhz": 2332,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 10820,
+      "name": "sha384($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 3449449081,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 3449449081,
+          "exec_msec": 93.43,
+          "corespeed_mhz": 2175,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 11300,
+      "name": "Bitcoin/Litecoin wallet.dat",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 16874,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 16874,
+          "exec_msec": 96.09,
+          "corespeed_mhz": 2190,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 11500,
+      "name": "CRC32",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 22904504165,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 22904504165,
+          "exec_msec": 50.65,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 11600,
+      "name": "7-Zip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 1492331,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1492331,
+          "exec_msec": 94.14,
+          "corespeed_mhz": 2160,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 11700,
+      "name": "GOST R 34.11-2012 (Streebog) 256-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 276664260,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 276664260,
+          "exec_msec": 93.26,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 11800,
+      "name": "GOST R 34.11-2012 (Streebog) 512-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 276728519,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 276728519,
+          "exec_msec": 93.27,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 12200,
+      "name": "eCryptfs",
+      "category": "File-Based Encryption (FBE)",
+      "slow_hash": true,
+      "speed": 53301,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 53301,
+          "exec_msec": 98.36,
+          "corespeed_mhz": 2250,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 12500,
+      "name": "RAR3-hp",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 220505,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 220505,
+          "exec_msec": 103.73,
+          "corespeed_mhz": 2085,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 13000,
+      "name": "RAR5",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 143157,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 143157,
+          "exec_msec": 88.65,
+          "corespeed_mhz": 2257,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 13100,
+      "name": "Kerberos 5, etype 23, TGS-REP",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 1971516729,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1971516729,
+          "exec_msec": 89.94,
+          "corespeed_mhz": 2145,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 13400,
+      "name": "KeePass (KDBX v2/v3)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 181042,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 181042,
+          "exec_msec": 92.67,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 13600,
+      "name": "WinZip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 11464742,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 11464742,
+          "exec_msec": 93.62,
+          "corespeed_mhz": 2175,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 14000,
+      "name": "DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 99711211763,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 99711211763,
+          "exec_msec": 28.19,
+          "corespeed_mhz": 2325,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 14100,
+      "name": "3DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 10869430403,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 10869430403,
+          "exec_msec": 94.85,
+          "corespeed_mhz": 2190,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 15300,
+      "name": "DPAPI masterkey file v1 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 249753,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 249753,
+          "exec_msec": 94.3,
+          "corespeed_mhz": 2205,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 15600,
+      "name": "Ethereum Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 4607529,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 4607529,
+          "exec_msec": 94.41,
+          "corespeed_mhz": 2250,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 15700,
+      "name": "Ethereum Wallet, SCRYPT",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 155,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 155,
+          "exec_msec": 143.56,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 15900,
+      "name": "DPAPI masterkey file v2 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 130662,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 130662,
+          "exec_msec": 92.35,
+          "corespeed_mhz": 2212,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 16300,
+      "name": "Ethereum Pre-Sale Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 2353230,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 2353230,
+          "exec_msec": 92.23,
+          "corespeed_mhz": 2257,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 16600,
+      "name": "Electrum Wallet (Salt-Type 1-3)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 3112990994,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 3112990994,
+          "exec_msec": 94.24,
+          "corespeed_mhz": 2070,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 16700,
+      "name": "FileVault 2",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 243841,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 243841,
+          "exec_msec": 90.2,
+          "corespeed_mhz": 2317,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 17010,
+      "name": "GPG (AES-128/AES-256 (SHA-1($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 16735961,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 16735961,
+          "exec_msec": 52.55,
+          "corespeed_mhz": 2055,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 17030,
+      "name": "GPG (AES-128/AES-256 (SHA-256($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 7810169,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 7810169,
+          "exec_msec": 85.39,
+          "corespeed_mhz": 2220,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 17200,
+      "name": "PKZIP (Compressed)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 10114159142,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 10114159142,
+          "exec_msec": 56.07,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 17220,
+      "name": "PKZIP (Compressed Multi-File)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 16310830380,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 16310830380,
+          "exec_msec": 63.23,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 17400,
+      "name": "SHA3-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 2961612237,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 2961612237,
+          "exec_msec": 87.03,
+          "corespeed_mhz": 2370,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 17600,
+      "name": "SHA3-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 2505579147,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 2505579147,
+          "exec_msec": 85.75,
+          "corespeed_mhz": 2407,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 18100,
+      "name": "TOTP (HMAC-SHA1)",
+      "category": "One-Time Password",
+      "slow_hash": false,
+      "speed": 4221549340,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 4221549340,
+          "exec_msec": 91.59,
+          "corespeed_mhz": 1942,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 18300,
+      "name": "Apple File System (APFS)",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 238305,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 238305,
+          "exec_msec": 87.86,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 18700,
+      "name": "Java Object hashCode()",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 351289091736,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 351289091736,
+          "exec_msec": 96.64,
+          "corespeed_mhz": 2295,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 20500,
+      "name": "PKZIP Master Key",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 255508849899,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 255508849899,
+          "exec_msec": 65.82,
+          "corespeed_mhz": 2130,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 21700,
+      "name": "Electrum Wallet (Salt-Type 4)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1624570,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1624570,
+          "exec_msec": 89.89,
+          "corespeed_mhz": 2175,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 21800,
+      "name": "Electrum Wallet (Salt-Type 5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1631865,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1631865,
+          "exec_msec": 95.95,
+          "corespeed_mhz": 2190,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 22000,
+      "name": "WPA-PBKDF2-PMKID+EAPOL",
+      "category": "Network Protocol",
+      "slow_hash": true,
+      "speed": 1478220,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1478220,
+          "exec_msec": 95.49,
+          "corespeed_mhz": 2235,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 22100,
+      "name": "BitLocker",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 5301,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 5301,
+          "exec_msec": 86.9,
+          "corespeed_mhz": 2272,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 22500,
+      "name": "MultiBit Classic .key (MD5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 5084495011,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 5084495011,
+          "exec_msec": 95.07,
+          "corespeed_mhz": 2175,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 22700,
+      "name": "MultiBit HD (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 18655,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 18655,
+          "exec_msec": 37.05,
+          "corespeed_mhz": 1732,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 22921,
+      "name": "RSA/DSA/EC/OpenSSH Private Keys ($6$)",
+      "category": "Private Key",
+      "slow_hash": false,
+      "speed": 7369727980,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 7369727980,
+          "exec_msec": 93.27,
+          "corespeed_mhz": 2055,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 23100,
+      "name": "Apple Keychain",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 5928250,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 5928250,
+          "exec_msec": 94.46,
+          "corespeed_mhz": 2190,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 23400,
+      "name": "Bitwarden",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 48886,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 48886,
+          "exec_msec": 91.89,
+          "corespeed_mhz": 2317,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 23800,
+      "name": "RAR3-p (Compressed)",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 189251,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 189251,
+          "exec_msec": 109.05,
+          "corespeed_mhz": 1875,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 25500,
+      "name": "Stargazer Stellar Wallet XLM",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1153737,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1153737,
+          "exec_msec": 94.87,
+          "corespeed_mhz": 2242,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 26100,
+      "name": "Mozilla key4.db",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 487816,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 487816,
+          "exec_msec": 90.09,
+          "corespeed_mhz": 2310,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 26401,
+      "name": "AES-128-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 11543107238,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 11543107238,
+          "exec_msec": 100.53,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 26403,
+      "name": "AES-256-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 8135355623,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 8135355623,
+          "exec_msec": 95.06,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 26610,
+      "name": "MetaMask Wallet (short hash, plaintext check)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 470910,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 470910,
+          "exec_msec": 88.8,
+          "corespeed_mhz": 2272,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 27700,
+      "name": "MultiBit Classic .wallet (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 18629,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 18629,
+          "exec_msec": 37.12,
+          "corespeed_mhz": 1732,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 28100,
+      "name": "Windows Hello PIN/Password",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 478888,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 478888,
+          "exec_msec": 87.23,
+          "corespeed_mhz": 2317,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 29341,
+      "name": "TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 2124858,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 2124858,
+          "exec_msec": 86.69,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 29421,
+      "name": "VeraCrypt SHA512 + XTS 512 bit",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 3356,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 3356,
+          "exec_msec": 38.87,
+          "corespeed_mhz": 2295,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 29511,
+      "name": "LUKS v1 SHA-1 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 81087,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 81087,
+          "exec_msec": 73.21,
+          "corespeed_mhz": 2220,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 31000,
+      "name": "BLAKE2s-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 16211403280,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 16211403280,
+          "exec_msec": 95.37,
+          "corespeed_mhz": 2160,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 31100,
+      "name": "ShangMi 3 (SM3)",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 11448888556,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 11448888556,
+          "exec_msec": 91.91,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 31900,
+      "name": "MetaMask Mobile Wallet",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 332650,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 332650,
+          "exec_msec": 94.23,
+          "corespeed_mhz": 2182,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 33700,
+      "name": "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 476607,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 476607,
+          "exec_msec": 87.73,
+          "corespeed_mhz": 2302,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 34000,
+      "name": "Argon2",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 1332,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1332,
+          "exec_msec": 121.26,
+          "corespeed_mhz": 2040,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 34100,
+      "name": "LUKS v2 argon2 + SHA-256 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 24,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 24,
+          "exec_msec": 73.74,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 34300,
+      "name": "KeePass Argon2 (KDBX v4)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 2231,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 2231,
+          "exec_msec": 108.46,
+          "corespeed_mhz": 2002,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 35100,
+      "name": "sm3crypt $sm3$, SM3 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1095784,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1095784,
+          "exec_msec": 85.21,
+          "corespeed_mhz": 2317,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 36100,
+      "name": "yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 4141,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 4141,
+          "exec_msec": 68.42,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 36200,
+      "name": "gost-yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 4138,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 4138,
+          "exec_msec": 68.44,
+          "corespeed_mhz": 2400,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 36300,
+      "name": "scryptcrypt, scrypt (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 18716,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 18716,
+          "exec_msec": 37.81,
+          "corespeed_mhz": 1725,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 40018,
+      "name": "macOS v10.8+ (PBKDF2-SHA512)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1625758,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 1625758,
+          "exec_msec": 96.14,
+          "corespeed_mhz": 2182,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 40021,
+      "name": "Cisco-IOS $8$ (PBKDF2-SHA256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 242808,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 242808,
+          "exec_msec": 90.57,
+          "corespeed_mhz": 2347,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    },
+    {
+      "hash_mode": 40036,
+      "name": "Oracle T: Type (Oracle 12+)",
+      "category": "Database Server",
+      "slow_hash": true,
+      "speed": 414783,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+          "speed": 414783,
+          "exec_msec": 94.43,
+          "corespeed_mhz": 2235,
+          "memoryspeed_mhz": 12501
+        }
+      ]
+    }
+  ]
+}
