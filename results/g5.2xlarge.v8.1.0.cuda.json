@@ -1,0 +1,1964 @@
+{
+  "schema_version": 1,
+  "instance_type": "g5.2xlarge",
+  "runtime": "cuda",
+  "hashcat": {
+    "version": "v8.1.0",
+    "version_full": "v8.1.0",
+    "image": "ghcr.io/javydekoning/hashcat@sha256:237e1f90c8014b3501438bed851828882cef245a47618d9f3be64c3b997252f8"
+  },
+  "host": {
+    "region": "us-east-1",
+    "availability_zone": "us-east-1d",
+    "ami_id": "ami-033deb77b8b2e7c35",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA A10G",
+        "driver_version": "620.70.10",
+        "memory_total_mib": 23028,
+        "power_limit_w": 300.0,
+        "pci_bus_id": "00000000:00:1E.0"
+      }
+    ]
+  },
+  "run": {
+    "started_at": "2026-12-31T08:45:39Z",
+    "finished_at": "2026-12-31T09:08:45Z",
+    "github_run_id": "52932846419",
+    "hash_mode_count": 106,
+    "default_hash_mode_count": 107,
+    "skipped_hash_modes": [
+      35400
+    ]
+  },
+  "backend_info": {
+    "CUDAInfo": {
+      "Version": "13.5",
+      "BackendDevices": [
+        {
+          "DeviceID": "01",
+          "Name": "NVIDIA A10G",
+          "Processors": "80",
+          "PreferredThreadSize": "32",
+          "Clock": "1710",
+          "MemoryTotal": "22609 MB",
+          "MemoryFree": "22353 MB",
+          "MemoryUnified": "0",
+          "LocalMemory": "99 MB",
+          "PCIAddrBDFe": "0000:00:03.6"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "hash_mode": 0,
+      "name": "MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 64330108709,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 64330108709,
+          "exec_msec": 91.18,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 20,
+      "name": "md5($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 33017510022,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 33017510022,
+          "exec_msec": 86.34,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 100,
+      "name": "SHA1",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 22862841843,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 22862841843,
+          "exec_msec": 73.3,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 120,
+      "name": "sha1($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 15879619574,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 15879619574,
+          "exec_msec": 95.05,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 300,
+      "name": "MySQL4.1/MySQL5",
+      "category": "Database Server",
+      "slow_hash": false,
+      "speed": 9468220648,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 9468220648,
+          "exec_msec": 92.99,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 400,
+      "name": "phpass",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 19379353,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 19379353,
+          "exec_msec": 69.36,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 500,
+      "name": "md5crypt, MD5 (Unix), Cisco-IOS $1$ (MD5)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 29692129,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 29692129,
+          "exec_msec": 89.13,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 600,
+      "name": "BLAKE2b-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 5040018501,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 5040018501,
+          "exec_msec": 83.18,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 900,
+      "name": "MD4",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 117604723413,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 117604723413,
+          "exec_msec": 89.75,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1000,
+      "name": "NTLM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 132613254161,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 132613254161,
+          "exec_msec": 48.29,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1100,
+      "name": "Domain Cached Credentials (DCC), MS Cache",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 31231245019,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 31231245019,
+          "exec_msec": 67.03,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1400,
+      "name": "SHA2-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 8592356692,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8592356692,
+          "exec_msec": 91.43,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1420,
+      "name": "sha256($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 7600385027,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 7600385027,
+          "exec_msec": 93.77,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1500,
+      "name": "descrypt, DES (Unix), Traditional DES",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 2471252547,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 2471252547,
+          "exec_msec": 84.77,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1600,
+      "name": "Apache $apr1$ MD5, md5apr1, MD5 (APR)",
+      "category": "Network Server",
+      "slow_hash": true,
+      "speed": 27617120,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 27617120,
+          "exec_msec": 91.8,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1700,
+      "name": "SHA2-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 3047120562,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 3047120562,
+          "exec_msec": 85.97,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1720,
+      "name": "sha512($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 2921324431,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 2921324431,
+          "exec_msec": 89.69,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 1800,
+      "name": "sha512crypt $6$, SHA512 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 256091,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 256091,
+          "exec_msec": 89.05,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 2100,
+      "name": "Domain Cached Credentials 2 (DCC2), MS Cache 2",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 844420,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 844420,
+          "exec_msec": 94.08,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 2811,
+      "name": "MyBB 1.2+, IPB2+ (Invision Power Board)",
+      "category": "Forums, CMS, E-Commerce",
+      "slow_hash": false,
+      "speed": 13644834544,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 13644834544,
+          "exec_msec": 92.18,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 3000,
+      "name": "LM",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 72484109395,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 72484109395,
+          "exec_msec": 73.98,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 3200,
+      "name": "bcrypt $2*$, Blowfish (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 96573,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 96573,
+          "exec_msec": 77.49,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 5100,
+      "name": "Half MD5",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 40866715623,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 40866715623,
+          "exec_msec": 92.33,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 5500,
+      "name": "NetNTLMv1 / NetNTLMv1+ESS",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 62039439509,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 62039439509,
+          "exec_msec": 68.5,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 5600,
+      "name": "NetNTLMv2",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 4529081038,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 4529081038,
+          "exec_msec": 81.55,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 5700,
+      "name": "Cisco-IOS type 4 (SHA256)",
+      "category": "Operating System",
+      "slow_hash": false,
+      "speed": 8598775478,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8598775478,
+          "exec_msec": 87.76,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 6800,
+      "name": "LastPass + LastPass sniffed",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 35262,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 35262,
+          "exec_msec": 88.68,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 7400,
+      "name": "sha256crypt $5$, SHA256 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 819756,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 819756,
+          "exec_msec": 79.04,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 8300,
+      "name": "DNSSEC (NSEC3)",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 7666633834,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 7666633834,
+          "exec_msec": 90.23,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 8900,
+      "name": "scrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 11360,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 11360,
+          "exec_msec": 18.36,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 9300,
+      "name": "Cisco-IOS $9$ (scrypt)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 130842,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 130842,
+          "exec_msec": 19.97,
+          "corespeed_mhz": 1575,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 9400,
+      "name": "MS Office 2007",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 343391,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 343391,
+          "exec_msec": 92.51,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 9500,
+      "name": "MS Office 2010",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 171684,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 171684,
+          "exec_msec": 92.51,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 9600,
+      "name": "MS Office 2013",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 26177,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 26177,
+          "exec_msec": 92.42,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 9700,
+      "name": "MS Office <= 2003 $0/$1, MD5 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 1393321069,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1393321069,
+          "exec_msec": 81.03,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 9800,
+      "name": "MS Office <= 2003 $3/$4, SHA1 + RC4",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 1434336659,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1434336659,
+          "exec_msec": 78.71,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 10400,
+      "name": "PDF 1.1 - 1.3 (Acrobat 2 - 4)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 1597140117,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1597140117,
+          "exec_msec": 90.23,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 10500,
+      "name": "PDF 1.4 - 1.6 (Acrobat 5 - 8)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 82203390,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 82203390,
+          "exec_msec": 26.94,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 10510,
+      "name": "PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 69661227,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 69661227,
+          "exec_msec": 32.57,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 10600,
+      "name": "PDF 1.7 Level 3 (Acrobat 9)",
+      "category": "Document",
+      "slow_hash": false,
+      "speed": 8594951373,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8594951373,
+          "exec_msec": 87.77,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 10700,
+      "name": "PDF 1.7 Level 8 (Acrobat 10 - 11)",
+      "category": "Document",
+      "slow_hash": true,
+      "speed": 192858,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 192858,
+          "exec_msec": 91.54,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 10820,
+      "name": "sha384($salt.$pass)",
+      "category": "Raw Hash salted and/or iterated",
+      "slow_hash": false,
+      "speed": 2679807676,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 2679807676,
+          "exec_msec": 78.21,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 11300,
+      "name": "Bitcoin/Litecoin wallet.dat",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 13093,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 13093,
+          "exec_msec": 92.46,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 11500,
+      "name": "CRC32",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 16495883972,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 16495883972,
+          "exec_msec": 53.36,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 11600,
+      "name": "7-Zip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 1005846,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1005846,
+          "exec_msec": 91.0,
+          "corespeed_mhz": 1695,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 11700,
+      "name": "GOST R 34.11-2012 (Streebog) 256-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 192312749,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 192312749,
+          "exec_msec": 92.6,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 11800,
+      "name": "GOST R 34.11-2012 (Streebog) 512-bit, big-endian",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 192545254,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 192545254,
+          "exec_msec": 92.5,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 12200,
+      "name": "eCryptfs",
+      "category": "File-Based Encryption (FBE)",
+      "slow_hash": true,
+      "speed": 40053,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 40053,
+          "exec_msec": 91.9,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 12500,
+      "name": "RAR3-hp",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 157947,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 157947,
+          "exec_msec": 84.43,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 13000,
+      "name": "RAR5",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 105811,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 105811,
+          "exec_msec": 81.81,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 13100,
+      "name": "Kerberos 5, etype 23, TGS-REP",
+      "category": "Network Protocol",
+      "slow_hash": false,
+      "speed": 1560574352,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1560574352,
+          "exec_msec": 92.34,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 13400,
+      "name": "KeePass (KDBX v2/v3)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 125728,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 125728,
+          "exec_msec": 89.7,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 13600,
+      "name": "WinZip",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 8184864,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8184864,
+          "exec_msec": 93.49,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 14000,
+      "name": "DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 69763802357,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 69763802357,
+          "exec_msec": 38.4,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 14100,
+      "name": "3DES (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 8363763162,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8363763162,
+          "exec_msec": 87.72,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 15300,
+      "name": "DPAPI masterkey file v1 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 179556,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 179556,
+          "exec_msec": 82.8,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 15600,
+      "name": "Ethereum Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 3394796,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 3394796,
+          "exec_msec": 88.77,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 15700,
+      "name": "Ethereum Wallet, SCRYPT",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 77,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 77,
+          "exec_msec": 180.99,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 15900,
+      "name": "DPAPI masterkey file v2 (context 1 and 2)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 99477,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 99477,
+          "exec_msec": 90.88,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 16300,
+      "name": "Ethereum Pre-Sale Wallet, PBKDF2-HMAC-SHA256",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1741535,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1741535,
+          "exec_msec": 86.73,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 16600,
+      "name": "Electrum Wallet (Salt-Type 1-3)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 2511824136,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 2511824136,
+          "exec_msec": 92.39,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 16700,
+      "name": "FileVault 2",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 176409,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 176409,
+          "exec_msec": 86.77,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 17010,
+      "name": "GPG (AES-128/AES-256 (SHA-1($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 11825863,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 11825863,
+          "exec_msec": 93.8,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 17030,
+      "name": "GPG (AES-128/AES-256 (SHA-256($pass)))",
+      "category": "Private Key",
+      "slow_hash": true,
+      "speed": 5782947,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 5782947,
+          "exec_msec": 89.81,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 17200,
+      "name": "PKZIP (Compressed)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 3756995658,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 3756995658,
+          "exec_msec": 110.61,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 17220,
+      "name": "PKZIP (Compressed Multi-File)",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 13201320168,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 13201320168,
+          "exec_msec": 71.44,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 17400,
+      "name": "SHA3-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 2123914482,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 2123914482,
+          "exec_msec": 88.82,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 17600,
+      "name": "SHA3-512",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 1876241123,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1876241123,
+          "exec_msec": 83.79,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 18100,
+      "name": "TOTP (HMAC-SHA1)",
+      "category": "One-Time Password",
+      "slow_hash": false,
+      "speed": 3859737760,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 3859737760,
+          "exec_msec": 86.89,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 18300,
+      "name": "Apple File System (APFS)",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 173676,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 173676,
+          "exec_msec": 82.23,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 18700,
+      "name": "Java Object hashCode()",
+      "category": "Raw Checksum and Non-Cryptographic Hash",
+      "slow_hash": false,
+      "speed": 660804252280,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 660804252280,
+          "exec_msec": 35.16,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 20500,
+      "name": "PKZIP Master Key",
+      "category": "Archive",
+      "slow_hash": false,
+      "speed": 200374107894,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 200374107894,
+          "exec_msec": 85.37,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 21700,
+      "name": "Electrum Wallet (Salt-Type 4)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1250149,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1250149,
+          "exec_msec": 81.03,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 21800,
+      "name": "Electrum Wallet (Salt-Type 5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 1245474,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1245474,
+          "exec_msec": 81.2,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 22000,
+      "name": "WPA-PBKDF2-PMKID+EAPOL",
+      "category": "Network Protocol",
+      "slow_hash": true,
+      "speed": 1053714,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1053714,
+          "exec_msec": 87.19,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 22100,
+      "name": "BitLocker",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 3851,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 3851,
+          "exec_msec": 77.72,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 22500,
+      "name": "MultiBit Classic .key (MD5)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": false,
+      "speed": 3913634029,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 3913634029,
+          "exec_msec": 85.7,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 22700,
+      "name": "MultiBit HD (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 9115,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 9115,
+          "exec_msec": 59.35,
+          "corespeed_mhz": 1695,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 22921,
+      "name": "RSA/DSA/EC/OpenSSH Private Keys ($6$)",
+      "category": "Private Key",
+      "slow_hash": false,
+      "speed": 5796091135,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 5796091135,
+          "exec_msec": 86.77,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 23100,
+      "name": "Apple Keychain",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 4274050,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 4274050,
+          "exec_msec": 82.69,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 23400,
+      "name": "Bitwarden",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 35296,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 35296,
+          "exec_msec": 88.6,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 23800,
+      "name": "RAR3-p (Compressed)",
+      "category": "Archive",
+      "slow_hash": true,
+      "speed": 86497,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 86497,
+          "exec_msec": 86.66,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 25500,
+      "name": "Stargazer Stellar Wallet XLM",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 860411,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 860411,
+          "exec_msec": 88.83,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 26100,
+      "name": "Mozilla key4.db",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 352687,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 352687,
+          "exec_msec": 86.76,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 26401,
+      "name": "AES-128-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 8019748330,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8019748330,
+          "exec_msec": 105.86,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 26403,
+      "name": "AES-256-ECB NOKDF (PT = $salt, key = $pass)",
+      "category": "Raw Cipher, Known-plaintext attack",
+      "slow_hash": false,
+      "speed": 5663597578,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 5663597578,
+          "exec_msec": 99.94,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 26610,
+      "name": "MetaMask Wallet (short hash, plaintext check)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 346394,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 346394,
+          "exec_msec": 82.31,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 27700,
+      "name": "MultiBit Classic .wallet (scrypt)",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 10375,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 10375,
+          "exec_msec": 50.78,
+          "corespeed_mhz": 1650,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 28100,
+      "name": "Windows Hello PIN/Password",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 345225,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 345225,
+          "exec_msec": 82.23,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 29341,
+      "name": "TrueCrypt RIPEMD160 + XTS 512 bit + boot-mode",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 1370490,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1370490,
+          "exec_msec": 94.58,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 29421,
+      "name": "VeraCrypt SHA512 + XTS 512 bit",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 2359,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 2359,
+          "exec_msec": 27.74,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 29511,
+      "name": "LUKS v1 SHA-1 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 57059,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 57059,
+          "exec_msec": 79.55,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 31000,
+      "name": "BLAKE2s-256",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 12868060513,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 12868060513,
+          "exec_msec": 88.0,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 31100,
+      "name": "ShangMi 3 (SM3)",
+      "category": "Raw Hash",
+      "slow_hash": false,
+      "speed": 8469008441,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 8469008441,
+          "exec_msec": 89.1,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 31900,
+      "name": "MetaMask Mobile Wallet",
+      "category": "Cryptocurrency Wallet",
+      "slow_hash": true,
+      "speed": 257188,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 257188,
+          "exec_msec": 90.55,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 33700,
+      "name": "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 346275,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 346275,
+          "exec_msec": 82.31,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 34000,
+      "name": "Argon2",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 909,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 909,
+          "exec_msec": 122.96,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 34100,
+      "name": "LUKS v2 argon2 + SHA-256 + AES",
+      "category": "Full-Disk Encryption (FDE)",
+      "slow_hash": true,
+      "speed": 19,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 19,
+          "exec_msec": 64.1,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 34300,
+      "name": "KeePass Argon2 (KDBX v4)",
+      "category": "Password Manager",
+      "slow_hash": true,
+      "speed": 1443,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1443,
+          "exec_msec": 116.08,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 35100,
+      "name": "sm3crypt $sm3$, SM3 (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 812658,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 812658,
+          "exec_msec": 89.67,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 36100,
+      "name": "yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 1753,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1753,
+          "exec_msec": 153.36,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 36200,
+      "name": "gost-yescrypt",
+      "category": "Generic KDF",
+      "slow_hash": true,
+      "speed": 1756,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1756,
+          "exec_msec": 152.97,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 36300,
+      "name": "scryptcrypt, scrypt (Unix)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 11394,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 11394,
+          "exec_msec": 18.3,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 40018,
+      "name": "macOS v10.8+ (PBKDF2-SHA512)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 1241725,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 1241725,
+          "exec_msec": 81.22,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 40021,
+      "name": "Cisco-IOS $8$ (PBKDF2-SHA256)",
+      "category": "Operating System",
+      "slow_hash": true,
+      "speed": 174452,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 174452,
+          "exec_msec": 89.13,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    },
+    {
+      "hash_mode": 40036,
+      "name": "Oracle T: Type (Oracle 12+)",
+      "category": "Database Server",
+      "slow_hash": true,
+      "speed": 311946,
+      "all_devices": true,
+      "devices": [
+        {
+          "device_id": 1,
+          "name": "NVIDIA A10G",
+          "speed": 311946,
+          "exec_msec": 87.09,
+          "corespeed_mhz": 1710,
+          "memoryspeed_mhz": 6251
+        }
+      ]
+    }
+  ]
+}
